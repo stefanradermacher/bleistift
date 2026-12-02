@@ -75,6 +75,10 @@ Die Versionsnummer steht im Projekt unter „Version“ (`MARKETING_VERSION`) un
 
 **Vor jedem Upload in den App Store einmal `./scripts/bump-build.sh` ausführen und mitcommitten** — App Store Connect verlangt für jeden Upload eine höhere Nummer als für den vorigen.
 
+Das Archiv für den App Store baut `./scripts/archive.sh`: Es legt das Archiv dort ab, wo der Organizer von Xcode es zeigt („Bleistift ‹Version› (‹Build›)“), und prüft Version, Architekturen, Team und Berechtigungen. Hochgeladen wird im Organizer.
+
+Gebaute Kopien von Bleistift (aus `build.sh` und dem Archiv) meldet das jeweilige Skript bei macOS wieder ab. Sonst stünden sie neben der installierten App in „Öffnen mit“.
+
 Das App-Icon und das Dokumentsymbol zeichnet `scripts/make_icon.swift`: das App-Icon in den Asset-Katalog, das Dokumentsymbol nach `Resources/TextDocument.icns`. Das App-Icon zeigt auf Stahlblau ein Blatt mit geschriebenen Zeilen und einen gelben Bleistift, der gerade die letzte schreibt; Stahlblau ist auch die Akzentfarbe der App. Das Dokumentsymbol ist eine Seite mit Zeilen und stahlblauer Ecke, die Einfügemarke darauf hat dasselbe Orange wie die im Editor. Das Dokumentsymbol zeigt macOS nur, wenn Bleistift die Standard-App für eine Dateiart ist. Nach Änderungen an der Zeichnung im Projektordner `swift scripts/make_icon.swift` ausführen.
 
 ### Handbuch
