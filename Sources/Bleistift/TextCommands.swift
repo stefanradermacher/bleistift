@@ -54,7 +54,7 @@ enum TextCommands {
             TextCommand(id: "moveDown", title: String(localized: "Nach unten verschieben"), key: down, modifiers: [.option, .shift]) { view, _ in view.moveLines(up: false) },
             nil,
             TextCommand(id: "join", title: String(localized: "Zeilen verbinden"), key: "j", modifiers: [.command, .shift]) { view, _ in
-                view.transformLines(scope: .selectionOrNextLine) { [TextTransforms.join($0, separator: " ")] }
+                view.joinLines()
             },
             TextCommand(id: "joinWith", title: String(localized: "Zeilen verbinden mit …"),
                         parameter: .init(prompt: String(localized: "Zeilen verbinden mit:"), defaultValue: ", ", hint: escapeHint)) { view, separator in
@@ -405,6 +405,28 @@ extension EditorTextView {
 // MARK: - Line commands
 
 extension EditorTextView {
+    /// ⇧⌘J: joins the selected lines, or without a selection the current line and the next one.
+    /// Then the insertion point stays where the lines met, so that pressing it again goes on
+    /// with the following line, as in other editors; a selection gets the joined text selected.
+    func joinLines() {
+        guard selectedRange().length == 0 else {
+            return transformLines(scope: .selectionOrNextLine) { [TextTransforms.join($0, separator: " ")] }
+        }
+        let line = text.lineRange(for: selectedRange())
+        guard line.upperBound < text.length else { return NSSound.beep() }
+        let range = text.lineRange(for: NSRange(location: line.location, length: line.length + 1))
+        var block = text.substring(with: range)
+        let endsWithNewline = block.hasSuffix("\n")
+        if endsWithNewline { block.removeLast() }
+        let lines = block.components(separatedBy: "\n")
+        var result = TextTransforms.join(lines, separator: " ")
+        // Where the first line ends without its trailing white space: there the lines meet.
+        let first = lines[0]
+        let meeting = (String(first.reversed().drop { $0 == " " || $0 == "\t" }.reversed()) as NSString).length
+        if endsWithNewline { result += "\n" }
+        replace(range, with: result, select: NSRange(location: range.location + meeting, length: 0))
+    }
+
     /// ⌘D: a selection within a line is doubled in place, otherwise the lines are copied below.
     func duplicateLines() {
         let selection = selectedRange()

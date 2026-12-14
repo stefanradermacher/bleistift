@@ -152,7 +152,7 @@ The “Text” menu holds commands that reshape text in one step. Every command 
 
 ## Without a selection
 
-Without a selection, a command acts on what makes sense: sorting and encoding on the whole document, moving and indenting on the line, rewrapping on the paragraph, and changing case on the word at the insertion point.
+Without a selection, a command acts on what makes sense: sorting and encoding on the whole document, moving and indenting on the line, rewrapping on the paragraph, and changing case on the word at the insertion point. “Join Lines” appends the next line to the current one; the insertion point stays where they meet, so each further ⇧⌘J appends the following line.
 
 ## The command palette
 

@@ -163,7 +163,7 @@ Das Menü „Text“ enthält Befehle, die Text in einem Schritt umformen. Jeder
 
 ## Ohne Auswahl
 
-Ohne Auswahl wirkt ein Befehl auf das, was sinnvoll ist: Sortieren und Kodieren auf das ganze Dokument, Verschieben und Einrücken auf die Zeile, Umbrechen auf den Absatz, die Schreibweise auf das Wort an der Einfügemarke.
+Ohne Auswahl wirkt ein Befehl auf das, was sinnvoll ist: Sortieren und Kodieren auf das ganze Dokument, Verschieben und Einrücken auf die Zeile, Umbrechen auf den Absatz, die Schreibweise auf das Wort an der Einfügemarke. „Zeilen verbinden“ hängt die nächste Zeile an die aktuelle; die Einfügemarke bleibt an der Verbindungsstelle, sodass jedes weitere ⇧⌘J die folgende Zeile anhängt.
 
 ## Die Befehlspalette
 
