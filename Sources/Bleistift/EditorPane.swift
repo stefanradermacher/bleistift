@@ -400,7 +400,7 @@ final class EditorPane: NSViewController, NSTextViewDelegate, NSTextLayoutManage
         guard line <= document.lineIndex.lineCount, let content = layoutManager.textContentManager,
               let start = content.location(content.documentRange.location, offsetBy: document.lineIndex.start(ofLine: line))
         else { return }
-        for case let fragment as NSTextLayoutFragment in coloredFragments.allObjects
+        for fragment in coloredFragments.allObjects
         where fragment.rangeInElement.endLocation.compare(start) == .orderedDescending {
             coloredFragments.remove(fragment)
         }
@@ -413,7 +413,7 @@ final class EditorPane: NSViewController, NSTextViewDelegate, NSTextLayoutManage
 
     /// Colors the visible paragraphs that are not colored yet.
     private func colorVisibleFragments() {
-        guard let content = layoutManager.textContentManager else { return }
+        guard layoutManager.textContentManager != nil else { return }
         let visible = textView.visibleRect
         let origin = textView.textContainerOrigin
         // Nothing laid out there yet: TextKit colors the lines itself as it lays them out.

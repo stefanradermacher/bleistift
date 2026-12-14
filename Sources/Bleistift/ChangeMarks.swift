@@ -106,8 +106,7 @@ extension TextDocument {
         }
         // The text is copied only once typing pauses, then compared in the background.
         let work = DispatchWorkItem { [weak self] in
-            guard let self else { return }
-            let current = textStorage.string
+            guard let current = self?.textStorage.string else { return }
             DispatchQueue.global(qos: .utility).async {
                 let changes = current == saved ? LineChanges() : LineChanges(saved: saved, current: current)
                 DispatchQueue.main.async { [weak self] in

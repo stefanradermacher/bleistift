@@ -65,7 +65,9 @@ final class TipJar {
     /// Whether this copy comes from the App Store or TestFlight. Only then can the tips load at
     /// all, so only then is it worth trying again.
     var isFromAppStore: Bool {
-        Bundle.main.appStoreReceiptURL.map { FileManager.default.fileExists(atPath: $0.path) } ?? false
+        // Where appStoreReceiptURL points on the Mac; that property is deprecated, and its
+        // replacement AppTransaction may ask to sign in to the App Store.
+        FileManager.default.fileExists(atPath: Bundle.main.bundleURL.appendingPathComponent("Contents/_MASReceipt/receipt").path)
     }
 
     private(set) var state = State.loading
