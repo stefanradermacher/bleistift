@@ -242,7 +242,10 @@ final class VersionHistory {
     /// Keeps the newest entries within the age limit, and those open documents refer to.
     private func prune(_ index: inout Index, folder: String, keep: Int, protected: Set<UUID>) {
         let oldest = Date().addingTimeInterval(-Self.maximumAge)
-        let recent = Set(index.entries.suffix(keep).filter { $0.date >= oldest }.map(\.id))
+        // Not $0.date >= oldest: since the macOS 27.2 SDK that calls an operator of Foundation
+        // that pre-release versions of macOS 27.2 lack, and the app crashed there (App Review,
+        // December 2026). timeIntervalSince(_:) is there on every version.
+        let recent = Set(index.entries.suffix(keep).filter { $0.date.timeIntervalSince(oldest) >= 0 }.map(\.id))
         let removed = index.entries.filter { !recent.contains($0.id) && !protected.contains($0.id) }
         index.entries.removeAll { removed.contains($0) }
         let used = Set(index.entries.map(\.hash))

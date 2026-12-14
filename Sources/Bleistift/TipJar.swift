@@ -198,7 +198,9 @@ struct TipJarView: View {
             }
         }
         .animation(.default, value: jar.thankedFor)
-        .task { await jar.loadProducts() }
+        // Not .task: since the macOS 27.2 SDK it uses a new SwiftUI modifier, which pre-release
+        // versions of macOS 27.2 lack (see VersionHistory.prune).
+        .onAppear { Task { await jar.loadProducts() } }
         .onDisappear { jar.resetThanks() }
     }
 
