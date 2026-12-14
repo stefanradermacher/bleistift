@@ -269,6 +269,7 @@ Für externe Tester prüft Apple den ersten Build kurz. Unter „TestFlight → 
 - [x] Screenshots und Prüfbild mit dem neuen Namen und Symbol aufgenommen
 - [x] Build-Nummer erhöht (80; die Zählung läuft weiter, auch wenn der neue Eintrag bei null beginnt)
 - [x] Archiv erstellt, validiert und hochgeladen; Bleistift 1.0 (80) am 25.11.2026 zur Prüfung eingereicht
+- [x] 1.0 (80) am 14.12.2026 nach Richtlinie 2.1(a) abgelehnt: Absturz beim Sichern auf einer Vorabversion von macOS 27.2 (`Date >=` seit dem 27.2-SDK schwach gelinkt); Korrektur 1.0 (93) vom Zweig `release/1.0` am 14.12.2026 eingereicht
 - [x] Alter Eintrag „Schreibmaschine“ entfernt (Build 78 war am 16.11.2026 eingereicht und wurde am 25.11.2026 zurückgezogen)
 
 ## Einreichen
