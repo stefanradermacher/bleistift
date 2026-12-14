@@ -84,7 +84,7 @@ Das App-Icon und das Dokumentsymbol zeichnet `scripts/make_icon.swift`: das App-
 
 ### Befehl `bleistift`
 
-`./scripts/make_cli_pkg.sh` baut aus `cli/package/` das Paket `build/cli/Bleistift-Command-Line-Tool.pkg`, signiert es mit dem Zertifikat „Developer ID Installer“, lässt es von Apple notarisieren (Schlüsselbund-Profil `bleistift-notary` für `notarytool`) und heftet das Ticket an; `--unsigned` baut es nur. Das Paket enthält keine Dateien, nur die Skripte, die die Verweise anlegen; Änderungen am Befehl selbst kommen mit der App. Ändert sich doch einmal das Paket, erhöht man `version` im Skript und legt ein neues GitHub-Release `cli-‹Version›` an, mit dem Paket unter genau diesem Namen; `CommandLineTool.packageRelease` verlinkt darauf.
+`./scripts/make_cli_pkg.sh` baut aus `cli/package/` das Paket `build/cli/bleistift-cli-helper.pkg`, signiert es mit dem Zertifikat „Developer ID Installer“, lässt es von Apple notarisieren (Schlüsselbund-Profil `bleistift-notary` für `notarytool`) und heftet das Ticket an; `--unsigned` baut es nur. Das Paket enthält keine Dateien, nur die Skripte, die die Verweise anlegen; Änderungen am Befehl selbst kommen mit der App. Ändert sich doch einmal das Paket, erhöht man `version` im Skript und legt ein neues GitHub-Release `bleistift-cli-helper-‹Version›` an, mit dem Paket unter genau diesem Namen; `CommandLineTool.packageRelease` verlinkt darauf.
 
 ### Handbuch
 

@@ -26,10 +26,10 @@ import SwiftUI
 /// with the link. Bleistift never goes online for it.
 enum CommandLineTool {
     /// The release holding the package; a new one only when the package itself changes.
-    static let packageRelease = "cli-1"
+    static let packageRelease = "bleistift-cli-helper-1"
 
     static var downloadURL: URL {
-        URL(string: "https://github.com/stefanradermacher/bleistift/releases/download/\(packageRelease)/Bleistift-Command-Line-Tool.pkg")!
+        URL(string: "https://github.com/stefanradermacher/bleistift/releases/download/\(packageRelease)/bleistift-cli-helper.pkg")!
     }
 
     /// Written by the package when it links the command (cli/package/scripts), into

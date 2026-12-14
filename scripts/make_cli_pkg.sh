@@ -1,11 +1,11 @@
 #!/bin/zsh
 # Builds the installer package for the command bleistift, signs it with the Developer ID
 # Installer certificate, has Apple notarize it, and staples the ticket:
-# build/cli/Bleistift-Command-Line-Tool.pkg
+# build/cli/bleistift-cli-helper.pkg
 #
 # The command itself (Resources/bleistift) comes with the app; the package only links it into
 # /usr/local/bin, which a sandboxed app may not do. So the package rarely changes: only then does
-# version below go up, with a new GitHub release cli-<version> holding the package under this
+# version below go up, with a new GitHub release bleistift-cli-helper-<version> holding the package under this
 # name, and CommandLineTool.packageRelease in the app pointing to it.
 #
 # Notarization uses the keychain profile bleistift-notary (xcrun notarytool store-credentials).
@@ -15,7 +15,7 @@ cd "${0:A:h}/.."
 
 identity="Developer ID Installer: Stefan Radermacher (U9ZC2QN877)"
 profile=bleistift-notary
-name=Bleistift-Command-Line-Tool.pkg
+name=bleistift-cli-helper.pkg
 version=1
 
 work=build/cli
