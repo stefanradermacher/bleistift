@@ -19,7 +19,7 @@ Vorbereitete Texte und Angaben für den Eintrag in App Store Connect. Zeichenzah
 | Marketing-URL | https://stefanradermacher.com/projects/bleistift |
 | Datenschutz-URL | https://stefanradermacher.com/projects/bleistift/datenschutz |
 
-Die englischen Fassungen, USA und UK, heißen „Bleistift – Text Editor“, passend zu „Leser – PDF Reader“ und „Motiv – Image Viewer“. Der deutsche Eintrag heißt entsprechend „Bleistift – Texteditor“, wie „Leser – PDF-Betrachter“; das hilft bei der Suche, weil Apple den Namen stärker gewichtet als die Schlüsselwörter. Auf dem Mac selbst heißt die App nur „Bleistift“, im Fließtext ohne Artikel. Der Eintrag in App Store Connect ist im November 2026 neu angelegt worden; der frühere Eintrag „Schreibmaschine“ (Bundle-ID com.stefanradermacher.schreibmaschine) wird nach der Umbenennung entfernt. Weil „Texteditor“ und „Editor“ schon im Namen stehen und „Text“, „Markup“ und „Code“ im Untertitel, wiederholen die Schlüsselwörter sie nicht; Apple durchsucht Name, Untertitel und Schlüsselwörter gemeinsam.
+Die englischen Fassungen, USA und UK, heißen „Bleistift – Text Editor“, passend zu „Leser – PDF Reader“ und „Motiv – Image Viewer“. Der deutsche Eintrag heißt entsprechend „Bleistift – Texteditor“, wie „Leser – PDF-Betrachter“; das hilft bei der Suche, weil Apple den Namen stärker gewichtet als die Schlüsselwörter. Auf dem Mac selbst heißt die App nur „Bleistift“, im Fließtext ohne Artikel. Der Eintrag in App Store Connect ist im November 2026 neu angelegt worden; der frühere Eintrag „Schreibmaschine“ (Bundle-ID com.stefanradermacher.schreibmaschine) ist nach der Umbenennung entfernt worden. Weil „Texteditor“ und „Editor“ schon im Namen stehen und „Text“, „Markup“ und „Code“ im Untertitel, wiederholen die Schlüsselwörter sie nicht; Apple durchsucht Name, Untertitel und Schlüsselwörter gemeinsam.
 
 Die Beschreibung folgt dem Leitsatz: Sie beginnt mit den drei Abschnitten Text, Markup und Code, damit gleich sichtbar wird, dass Markdown und andere Auszeichnungssprachen ein Schwerpunkt sind, nicht nur eine Vorschau nebenbei.
 
@@ -269,7 +269,7 @@ Für externe Tester prüft Apple den ersten Build kurz. Unter „TestFlight → 
 - [x] Screenshots und Prüfbild mit dem neuen Namen und Symbol aufgenommen
 - [x] Build-Nummer erhöht (80; die Zählung läuft weiter, auch wenn der neue Eintrag bei null beginnt)
 - [x] Archiv erstellt, validiert und hochgeladen; Bleistift 1.0 (80) am 25.11.2026 zur Prüfung eingereicht
-- [ ] Alter Eintrag „Schreibmaschine“ entfernt (Build 78 war am 16.11.2026 eingereicht und wurde am 25.11.2026 zurückgezogen)
+- [x] Alter Eintrag „Schreibmaschine“ entfernt (Build 78 war am 16.11.2026 eingereicht und wurde am 25.11.2026 zurückgezogen)
 
 ## Einreichen
 
