@@ -64,16 +64,15 @@ Options:
 }
 
 # Removes what the package installed: the link to this command, the short command b if it is a
-# link to it, and the note in /Library/Preferences that tells Bleistift the command is there.
+# link to it, and the note in the app's settings for all users that the command is there.
 uninstall() {
     say "Entferne den Befehl bleistift aus /usr/local/bin; sudo fragt dazu nach deinem Passwort. Das Skript selbst bleibt in Bleistift." \
         "Removing the command bleistift from /usr/local/bin; sudo asks for your password. The script itself stays in Bleistift."
-    files="/usr/local/bin/bleistift /Library/Preferences/com.stefanradermacher.bleistift.cli.plist"
+    files=/usr/local/bin/bleistift
     [ "$(readlink /usr/local/bin/b 2>/dev/null)" = bleistift ] && files="$files /usr/local/bin/b"
     # shellcheck disable=SC2086
     sudo rm -f $files || exit 1
-    sudo pkgutil --forget com.stefanradermacher.bleistift.cli >/dev/null 2>&1
-    sudo pkgutil --forget com.stefanradermacher.bleistift.cli.b >/dev/null 2>&1
+    sudo defaults delete /Library/Preferences/com.stefanradermacher.bleistift CommandLineToolInstalled >/dev/null 2>&1
     say "Erledigt." "Done."
 }
 

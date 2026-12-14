@@ -20,9 +20,10 @@ import SwiftUI
 /// /usr/local/bin is not allowed to a sandboxed app, so an installer package from the project's
 /// releases on GitHub does that, signed and notarized (scripts/make_cli_pkg.sh).
 ///
-/// The sandbox does not let Bleistift look into /usr/local/bin, but it may read
-/// /Library/Preferences. There the package notes that it linked the command, and
-/// bleistift --uninstall removes the note with the link. Bleistift never goes online for it.
+/// The sandbox does not let Bleistift look into /usr/local/bin, but it reads the app's own
+/// settings for all users in /Library/Preferences, the way administrators set defaults. There
+/// the package notes that it linked the command, and bleistift --uninstall removes the note
+/// with the link. Bleistift never goes online for it.
 enum CommandLineTool {
     /// The release holding the package; a new one only when the package itself changes.
     static let packageRelease = "cli-1"
@@ -31,15 +32,11 @@ enum CommandLineTool {
         URL(string: "https://github.com/stefanradermacher/bleistift/releases/download/\(packageRelease)/Bleistift-Command-Line-Tool.pkg")!
     }
 
-    /// Written by the package when it links the command (cli/package/scripts).
-    static let receiptPath = "/Library/Preferences/com.stefanradermacher.bleistift.cli.plist"
+    /// Written by the package when it links the command (cli/package/scripts), into
+    /// /Library/Preferences/com.stefanradermacher.bleistift.plist; the app never sets it itself.
+    static let installedKey = "CommandLineToolInstalled"
 
-    static var isInstalled: Bool {
-        guard let data = FileManager.default.contents(atPath: receiptPath),
-              let plist = try? PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any]
-        else { return false }
-        return plist["Installed"] as? Bool ?? false
-    }
+    static var isInstalled: Bool { UserDefaults.standard.bool(forKey: installedKey) }
 
     /// Bleistift → Befehlszeilen-Werkzeug installieren …: explains the command and offers the
     /// download, or says that it is installed and how to remove it.

@@ -1,6 +1,6 @@
 #!/bin/sh
-# Links the command bleistift, which comes with the app, into /usr/local/bin, and notes in
-# /Library/Preferences that it is there: the sandboxed Bleistift may read that folder, not
+# Links the command bleistift, which comes with the app, into /usr/local/bin, and notes in the
+# app's settings for all users that it is there: the sandboxed Bleistift may read those, not
 # /usr/local/bin. bleistift --uninstall removes both. $3 is the volume being installed on.
 volume=${3%/}
 app=/Applications/Bleistift.app
@@ -11,6 +11,8 @@ if [ ! -d "$volume$app" ]; then
 fi
 /bin/mkdir -p "$volume/usr/local/bin"
 /bin/ln -sfh "$app/Contents/Resources/bleistift" "$volume/usr/local/bin/bleistift"
-/usr/bin/defaults write "$volume/Library/Preferences/com.stefanradermacher.bleistift.cli" Installed -bool true
-/bin/chmod 644 "$volume/Library/Preferences/com.stefanradermacher.bleistift.cli.plist"
+/usr/bin/defaults write "$volume/Library/Preferences/com.stefanradermacher.bleistift" CommandLineToolInstalled -bool true
+/bin/chmod 644 "$volume/Library/Preferences/com.stefanradermacher.bleistift.plist"
+# The note of the first test version, which the sandbox could not read.
+/bin/rm -f "$volume/Library/Preferences/com.stefanradermacher.bleistift.cli.plist"
 exit 0
