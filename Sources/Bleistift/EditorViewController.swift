@@ -395,7 +395,7 @@ final class EditorViewController: NSViewController, NSMenuItemValidation, NSSpli
             case "cli":
                 // cli:/some/path — whether the sandbox lets the app read a file there, and the status
                 let readable = FileManager.default.contents(atPath: argument.isEmpty ? CommandLineTool.receiptPath : argument) != nil
-                NSLog("DEBUGSCRIPT cli readable=%d status=%@", readable ? 1 : 0, String(describing: CommandLineTool.status))
+                NSLog("DEBUGSCRIPT cli readable=%d installed=%d", readable ? 1 : 0, CommandLineTool.isInstalled ? 1 : 0)
             case "formats":
                 let sheet = NSHostingController(rootView: DefaultAppFormatsView())
                 presentAsSheet(sheet)

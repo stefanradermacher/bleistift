@@ -103,7 +103,7 @@ Mit dem Befehl `bleistift` öffnest du Dateien aus dem Terminal: `bleistift noti
 
 Installiert wird der Befehl mit „Bleistift → Befehlszeilen-Werkzeug installieren …“. Bleistift lädt dazu ein Installationspaket aus dem Bleistift-Projekt auf GitHub in den Download-Ordner; von Apple geprüft, öffnet es sich ohne Warnung. Das Installationsprogramm von macOS legt den Befehl nach `/usr/local/bin` und fragt dafür nach deinem Passwort. Unter „Anpassen“ wählst du zusätzlich den Kurzbefehl `b`; gibt es schon einen Befehl `b`, bleibt er unverändert. Am Ende bietet macOS an, das Paket in den Papierkorb zu legen.
 
-Ob der Befehl installiert ist, zeigt „Einstellungen → Allgemein → Befehlszeile“. Bringt ein Update von Bleistift eine neue Version des Befehls mit, steht dort „Aktualisieren …“, und auch der Befehl selbst weist im Terminal darauf hin. `bleistift --uninstall` entfernt ihn wieder.
+Der Befehl selbst gehört zu Bleistift, das Paket legt nur einen Verweis auf ihn an. So ist er mit jedem Update von Bleistift auf dem neuesten Stand, und das Paket braucht es nur einmal. Ob der Befehl installiert ist, zeigt „Einstellungen → Allgemein → Befehlszeile“. `bleistift --uninstall` entfernt ihn wieder.
 
 # Die Sitzung
 

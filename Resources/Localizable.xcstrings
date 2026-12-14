@@ -11,16 +11,6 @@
         }
       }
     },
-    "Aktualisieren …" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Update…"
-          }
-        }
-      }
-    },
     "Als Log-Datei anzeigen" : {
       "localizations" : {
         "en" : {
@@ -131,6 +121,16 @@
         }
       }
     },
+    "Er kommt mit Bleistift und ist mit jedem Update auf dem neuesten Stand. Entfernen lässt er sich im Terminal mit bleistift --uninstall, zusammen mit dem Kurzbefehl b." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It comes with Bleistift and is up to date with every update. To remove it, together with the short command b, run bleistift --uninstall in the Terminal."
+          }
+        }
+      }
+    },
     "Folgt neuen Zeilen am Ende; umschalten unter Darstellung → Als Log-Datei anzeigen" : {
       "localizations" : {
         "en" : {
@@ -167,16 +167,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Install…"
-          }
-        }
-      }
-    },
-    "Installiert ist Version %lld, mit dieser Version von Bleistift kommt Version %lld." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Version %1$lld is installed; this version of Bleistift comes with version %2$lld."
           }
         }
       }
@@ -271,16 +261,6 @@
         }
       }
     },
-    "Neue Version des Befehls „bleistift“" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "New Version of the Command “bleistift”"
-          }
-        }
-      }
-    },
     "nicht installiert" : {
       "localizations" : {
         "en" : {
@@ -337,26 +317,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Switch under View → Read Only"
-          }
-        }
-      }
-    },
-    "Version %lld liegt in /usr/local/bin. Entfernen lässt er sich im Terminal mit bleistift --uninstall, zusammen mit dem Kurzbefehl b." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Version %lld is in /usr/local/bin. To remove it, together with the short command b, run bleistift --uninstall in the Terminal."
-          }
-        }
-      }
-    },
-    "Version %lld, neu: %lld" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Version %1$lld, new: %2$lld"
           }
         }
       }

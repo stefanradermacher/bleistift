@@ -92,7 +92,7 @@ The command `bleistift` opens files from the Terminal: `bleistift notes.txt` ope
 
 To install the command, choose “Bleistift → Install Command Line Tool…”. Bleistift downloads an installer package from the Bleistift project on GitHub into your Downloads folder; checked by Apple, it opens without a warning. The macOS installer puts the command into `/usr/local/bin` and asks for your password to do so. “Customize” also offers the short command `b`; if a command `b` exists already, it stays as it is. At the end, macOS offers to move the package to the Trash.
 
-“Settings → General → Command line” shows whether the command is installed. When an update of Bleistift brings a new version of the command, it offers “Update…” there, and the command itself points it out in the Terminal. `bleistift --uninstall` removes it again.
+The command itself belongs to Bleistift; the package only links to it. So each update of Bleistift brings it up to date, and the package is needed only once. “Settings → General → Command line” shows whether the command is installed. `bleistift --uninstall` removes it again.
 
 # The session
 

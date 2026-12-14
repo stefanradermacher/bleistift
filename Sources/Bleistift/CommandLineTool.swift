@@ -15,72 +15,50 @@
 import AppKit
 import SwiftUI
 
-/// The command bleistift for the Terminal (cli/bleistift). A sandboxed app may not install it
-/// itself, so it comes as an installer package from the project's releases on GitHub, signed
-/// and notarized (scripts/make_cli_pkg.sh); macOS's installer puts it into /usr/local/bin.
+/// The command bleistift for the Terminal. The script comes with the app
+/// (Contents/Resources/bleistift), so each update brings it up to date. Linking it into
+/// /usr/local/bin is not allowed to a sandboxed app, so an installer package from the project's
+/// releases on GitHub does that, signed and notarized (scripts/make_cli_pkg.sh).
 ///
 /// The sandbox does not let Bleistift look into /usr/local/bin, but it may read
-/// /Library/Preferences. There the package notes the version it installed, and
-/// bleistift --uninstall removes the note with the command. Bleistift never goes online for it.
+/// /Library/Preferences. There the package notes that it linked the command, and
+/// bleistift --uninstall removes the note with the link. Bleistift never goes online for it.
 enum CommandLineTool {
-    static let path = "/usr/local/bin/bleistift"
+    /// The release holding the package; a new one only when the package itself changes.
+    static let packageRelease = "cli-1"
 
-    enum Status: Equatable {
-        case notInstalled
-        case current(Int)
-        case outdated(installed: Int, available: Int)
-    }
-
-    /// The version this Bleistift comes with, from its Info.plist; the script compares it too.
-    static var availableVersion: Int {
-        Bundle.main.object(forInfoDictionaryKey: "BleistiftCommandLineToolVersion") as? Int ?? 1
-    }
-
-    /// The package of this version; each version has a release of its own, so the link stays valid.
     static var downloadURL: URL {
-        URL(string: "https://github.com/stefanradermacher/bleistift/releases/download/cli-\(availableVersion)/Bleistift-Command-Line-Tool.pkg")!
+        URL(string: "https://github.com/stefanradermacher/bleistift/releases/download/\(packageRelease)/Bleistift-Command-Line-Tool.pkg")!
     }
 
-    /// Written by the package when it installs the command (cli/package/scripts).
+    /// Written by the package when it links the command (cli/package/scripts).
     static let receiptPath = "/Library/Preferences/com.stefanradermacher.bleistift.cli.plist"
 
-    /// The version the package noted when it installed the command.
-    static var installedVersion: Int? {
+    static var isInstalled: Bool {
         guard let data = FileManager.default.contents(atPath: receiptPath),
               let plist = try? PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any]
-        else { return nil }
-        return plist["Version"] as? Int
-    }
-
-    static var status: Status {
-        guard let installed = installedVersion else { return .notInstalled }
-        return installed < availableVersion ? .outdated(installed: installed, available: availableVersion) : .current(installed)
+        else { return false }
+        return plist["Installed"] as? Bool ?? false
     }
 
     /// Bleistift → Befehlszeilen-Werkzeug installieren …: explains the command and offers the
-    /// download, or says that it is installed and how to use it.
+    /// download, or says that it is installed and how to remove it.
     @MainActor
     static func showInstaller() {
         let alert = NSAlert()
         let explanation = String(localized: "Mit dem Befehl bleistift öffnest du Dateien aus dem Terminal, zum Beispiel mit bleistift notizen.txt. Fehlende Dateien legt er an, und git diff | bleistift öffnet die Ausgabe eines Befehls als neuen Text.")
-        let download = String(localized: "Bleistift lädt dazu ein Installationspaket von GitHub in den Download-Ordner. Öffne es dort: Das Installationsprogramm von macOS legt den Befehl nach /usr/local/bin und fragt dafür nach deinem Passwort. Unter „Anpassen“ lässt sich zusätzlich der Kurzbefehl b wählen.")
-        switch status {
-        case .notInstalled:
-            alert.messageText = String(localized: "Befehl „bleistift“ installieren?")
-            alert.informativeText = explanation + "\n\n" + download
-            alert.addButton(withTitle: String(localized: "Herunterladen"))
-            alert.addButton(withTitle: String(localized: "Abbrechen"))
-        case let .outdated(installed, available):
-            alert.messageText = String(localized: "Neue Version des Befehls „bleistift“")
-            alert.informativeText = String(localized: "Installiert ist Version \(installed), mit dieser Version von Bleistift kommt Version \(available).") + "\n\n" + download
-            alert.addButton(withTitle: String(localized: "Herunterladen"))
-            alert.addButton(withTitle: String(localized: "Abbrechen"))
-        case let .current(version):
+        let installed = isInstalled
+        if installed {
             alert.messageText = String(localized: "Der Befehl „bleistift“ ist installiert")
-            alert.informativeText = explanation + "\n\n" + String(localized: "Version \(version) liegt in /usr/local/bin. Entfernen lässt er sich im Terminal mit bleistift --uninstall, zusammen mit dem Kurzbefehl b.")
+            alert.informativeText = explanation + "\n\n" + String(localized: "Er kommt mit Bleistift und ist mit jedem Update auf dem neuesten Stand. Entfernen lässt er sich im Terminal mit bleistift --uninstall, zusammen mit dem Kurzbefehl b.")
             alert.addButton(withTitle: String(localized: "OK"))
+        } else {
+            alert.messageText = String(localized: "Befehl „bleistift“ installieren?")
+            alert.informativeText = explanation + "\n\n" + String(localized: "Bleistift lädt dazu ein Installationspaket von GitHub in den Download-Ordner. Öffne es dort: Das Installationsprogramm von macOS legt den Befehl nach /usr/local/bin und fragt dafür nach deinem Passwort. Unter „Anpassen“ lässt sich zusätzlich der Kurzbefehl b wählen.")
+            alert.addButton(withTitle: String(localized: "Herunterladen"))
+            alert.addButton(withTitle: String(localized: "Abbrechen"))
         }
-        if alert.runModal() == .alertFirstButtonReturn, status != .current(installedVersion ?? 0) {
+        if alert.runModal() == .alertFirstButtonReturn, !installed {
             NSWorkspace.shared.open(downloadURL)
         }
     }
@@ -88,31 +66,24 @@ enum CommandLineTool {
 
 /// Settings → General: whether the command is installed, with the way to install it.
 struct CommandLineToolSettingsRow: View {
-    @State private var status = CommandLineTool.status
+    @State private var installed = CommandLineTool.isInstalled
 
     var body: some View {
         LabeledContent("Befehlszeile:") {
             HStack {
-                switch status {
-                case .notInstalled:
-                    Text("nicht installiert").foregroundStyle(.secondary)
-                    Button("Installieren …") { install() }
-                case let .outdated(installed, available):
-                    Text("Version \(installed), neu: \(available)").foregroundStyle(.secondary)
-                    Button("Aktualisieren …") { install() }
-                case .current:
+                if installed {
                     Label { Text(verbatim: "bleistift") } icon: { Image(systemName: "checkmark") }
-                        .help(CommandLineTool.path)
+                } else {
+                    Text("nicht installiert").foregroundStyle(.secondary)
+                    Button("Installieren …") {
+                        CommandLineTool.showInstaller()
+                        installed = CommandLineTool.isInstalled
+                    }
                 }
             }
         }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
-            status = CommandLineTool.status
+            installed = CommandLineTool.isInstalled
         }
-    }
-
-    private func install() {
-        CommandLineTool.showInstaller()
-        status = CommandLineTool.status
     }
 }

@@ -1,6 +1,16 @@
 #!/bin/sh
-# Notes the installed version where the sandboxed Bleistift may read it; bleistift --uninstall
-# removes the note again. $3 is the volume the package is installed on.
-/usr/bin/defaults write "$3/Library/Preferences/com.stefanradermacher.bleistift.cli" Version -int @VERSION@
-/bin/chmod 644 "$3/Library/Preferences/com.stefanradermacher.bleistift.cli.plist"
+# Links the command bleistift, which comes with the app, into /usr/local/bin, and notes in
+# /Library/Preferences that it is there: the sandboxed Bleistift may read that folder, not
+# /usr/local/bin. bleistift --uninstall removes both. $3 is the volume being installed on.
+volume=${3%/}
+app=/Applications/Bleistift.app
+if [ ! -d "$volume$app" ]; then
+    # Elsewhere than in Applications: the copy Spotlight knows, if there is one.
+    found=$(/usr/bin/mdfind "kMDItemCFBundleIdentifier == 'com.stefanradermacher.bleistift'" | /usr/bin/head -n 1)
+    [ -n "$found" ] && app=$found
+fi
+/bin/mkdir -p "$volume/usr/local/bin"
+/bin/ln -sfh "$app/Contents/Resources/bleistift" "$volume/usr/local/bin/bleistift"
+/usr/bin/defaults write "$volume/Library/Preferences/com.stefanradermacher.bleistift.cli" Installed -bool true
+/bin/chmod 644 "$volume/Library/Preferences/com.stefanradermacher.bleistift.cli.plist"
 exit 0

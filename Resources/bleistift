@@ -21,13 +21,13 @@
 #   bleistift                   brings Bleistift to the front
 #   bleistift --uninstall       removes the command again
 #
-# Bleistift opens the files through Launch Services, as from a double-click in the Finder; the
-# app's sandbox lets it work on exactly these files.
+# The script lives in Bleistift.app/Contents/Resources and comes up to date with each update of
+# the app; the installer package (cli/package) only links it into /usr/local/bin. It opens the
+# files through Launch Services, as from a double-click in the Finder, in the app it belongs to;
+# the app's sandbox lets it work on exactly these files.
 
-# The version of this command; Bleistift expects the one in its Info.plist and tells when a newer
-# one is available.
-VERSION=1
-BUNDLE_ID=com.stefanradermacher.bleistift
+# The app around this script, also when it is called through the link in /usr/local/bin.
+app=$(cd "$(dirname "$(readlink -f "$0")")/../.." && pwd)
 
 case "$(defaults read -g AppleLanguages 2>/dev/null | sed -n 2p)" in
     *de*) german=1 ;;
@@ -49,7 +49,7 @@ Aufruf:
 
 Optionen:
   -h, --help            zeigt diese Hilfe
-  -v, --version         zeigt die Version
+  -v, --version         zeigt die Version von Bleistift
   --uninstall           entfernt den Befehl wieder (fragt nach dem Passwort)" "Opens files in Bleistift.
 
 Usage:
@@ -59,15 +59,15 @@ Usage:
 
 Options:
   -h, --help            shows this help
-  -v, --version         shows the version
+  -v, --version         shows the version of Bleistift
   --uninstall           removes the command again (asks for the password)"
 }
 
-# Removes what the package installed: this command, the short command b if it points here, and
-# the note in /Library/Preferences that tells Bleistift the installed version.
+# Removes what the package installed: the link to this command, the short command b if it is a
+# link to it, and the note in /Library/Preferences that tells Bleistift the command is there.
 uninstall() {
-    say "Entferne den Befehl bleistift aus /usr/local/bin; sudo fragt dazu nach deinem Passwort." \
-        "Removing the command bleistift from /usr/local/bin; sudo asks for your password."
+    say "Entferne den Befehl bleistift aus /usr/local/bin; sudo fragt dazu nach deinem Passwort. Das Skript selbst bleibt in Bleistift." \
+        "Removing the command bleistift from /usr/local/bin; sudo asks for your password. The script itself stays in Bleistift."
     files="/usr/local/bin/bleistift /Library/Preferences/com.stefanradermacher.bleistift.cli.plist"
     [ "$(readlink /usr/local/bin/b 2>/dev/null)" = bleistift ] && files="$files /usr/local/bin/b"
     # shellcheck disable=SC2086
@@ -77,31 +77,10 @@ uninstall() {
     say "Erledigt." "Done."
 }
 
-# The installed app, for its version of this command: the usual places first, then Spotlight.
-app_path() {
-    for app in /Applications/Bleistift.app "$HOME/Applications/Bleistift.app"; do
-        [ -d "$app" ] && { printf '%s\n' "$app"; return; }
-    done
-    mdfind "kMDItemCFBundleIdentifier == '$BUNDLE_ID'" 2>/dev/null | head -n 1
-}
-
-check_version() {
-    app=$(app_path)
-    [ -n "$app" ] || return
-    expected=$(plutil -extract BleistiftCommandLineToolVersion raw "$app/Contents/Info.plist" 2>/dev/null)
-    case "$expected" in
-        ''|*[!0-9]*) return ;;
-    esac
-    if [ "$expected" -gt "$VERSION" ]; then
-        say "Hinweis: Es gibt eine neue Version dieses Befehls. In Bleistift lädt sie der Menübefehl Bleistift → Befehlszeilen-Werkzeug installieren …" \
-            "Note: A new version of this command is available. In Bleistift, the menu command Bleistift → Install Command Line Tool… downloads it." >&2
-    fi
-}
-
 while [ $# -gt 0 ]; do
     case "$1" in
         -h|--help) usage; exit 0 ;;
-        -v|--version) printf 'bleistift %s\n' "$VERSION"; exit 0 ;;
+        -v|--version) printf 'bleistift %s\n' "$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist" 2>/dev/null)"; exit 0 ;;
         --uninstall) uninstall; exit 0 ;;
         --) shift; break ;;
         -?*) say "bleistift: unbekannte Option $1" "bleistift: unknown option $1" >&2; usage >&2; exit 2 ;;
@@ -109,11 +88,10 @@ while [ $# -gt 0 ]; do
     esac
 done
 
-check_version
 
 if [ $# -eq 0 ]; then
     if [ -t 0 ]; then
-        open -b "$BUNDLE_ID" || exit 1
+        open -a "$app" || exit 1
         exit 0
     fi
     # Text from a pipe goes into a file of its own, which Bleistift opens like any other.
@@ -121,7 +99,7 @@ if [ $# -eq 0 ]; then
     folder=$(mktemp -d "${temp%/}/bleistift.XXXXXX") || exit 1
     file="$folder/stdin.txt"
     cat > "$file" || exit 1
-    open -b "$BUNDLE_ID" "$file" || exit 1
+    open -a "$app" "$file" || exit 1
     exit 0
 fi
 
@@ -136,4 +114,4 @@ for file in "$@"; do
     fi
 done
 
-open -b "$BUNDLE_ID" -- "$@" || exit 1
+open -a "$app" -- "$@" || exit 1
