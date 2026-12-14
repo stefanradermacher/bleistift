@@ -1,0 +1,9 @@
+#!/bin/sh
+# The short command b: a link to bleistift, unless another command b is there already.
+target="$3/usr/local/bin/b"
+/bin/mkdir -p "$3/usr/local/bin"
+if [ -e "$target" ] || [ -L "$target" ]; then
+    exit 0
+fi
+/bin/ln -s bleistift "$target"
+exit 0

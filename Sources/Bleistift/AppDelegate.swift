@@ -144,6 +144,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc func openProductPage(_ sender: Any?) { NSWorkspace.shared.open(AppLinks.productPage) }
     @objc func openSourceCode(_ sender: Any?) { NSWorkspace.shared.open(AppLinks.sourceCode) }
     @objc func sendFeedback(_ sender: Any?) { NSWorkspace.shared.open(AppLinks.reportIssue) }
+    @MainActor @objc func installCommandLineTool(_ sender: Any?) { CommandLineTool.showInstaller() }
 
     @objc func showSettings(_ sender: Any?) {
         if settingsWindow == nil { settingsWindow = SettingsWindowController() }

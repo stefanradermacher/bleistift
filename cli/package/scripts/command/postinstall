@@ -1,0 +1,6 @@
+#!/bin/sh
+# Notes the installed version where the sandboxed Bleistift may read it; bleistift --uninstall
+# removes the note again. $3 is the volume the package is installed on.
+/usr/bin/defaults write "$3/Library/Preferences/com.stefanradermacher.bleistift.cli" Version -int @VERSION@
+/bin/chmod 644 "$3/Library/Preferences/com.stefanradermacher.bleistift.cli.plist"
+exit 0

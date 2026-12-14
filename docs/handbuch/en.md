@@ -86,6 +86,14 @@ In log files, errors and exceptions are red, warnings orange, INFO blue, and DEB
 
 When you open a log file, a notice explains the mode, once each time Bleistift starts; check “Don’t show again” to stop it. “Settings → Log Files → Explain the mode when a log file opens” brings it back.
 
+## Opening from the Terminal
+
+The command `bleistift` opens files from the Terminal: `bleistift notes.txt` opens a file and creates it if it does not exist yet, `bleistift *.log` opens several, and `git diff | bleistift` opens the output of a command as a new text. Without a file, `bleistift` brings the app to the front, and `bleistift --help` explains the rest.
+
+To install the command, choose “Bleistift → Install Command Line Tool…”. Bleistift downloads an installer package from the Bleistift project on GitHub into your Downloads folder; checked by Apple, it opens without a warning. The macOS installer puts the command into `/usr/local/bin` and asks for your password to do so. “Customize” also offers the short command `b`; if a command `b` exists already, it stays as it is. At the end, macOS offers to move the package to the Trash.
+
+“Settings → General → Command line” shows whether the command is installed. When an update of Bleistift brings a new version of the command, it offers “Update…” there, and the command itself points it out in the Terminal. `bleistift --uninstall` removes it again.
+
 # The session
 
 Many Mac apps leave it to macOS to reopen what was open after a restart. Whether that works depends on system settings and on how the app was quit. Bleistift therefore keeps a session of its own: all windows with their tabs, the files in them, and every unsaved text.
@@ -308,7 +316,7 @@ At the bottom of the window are line and column, the size of the selection, lang
 
 ## Settings
 
-- General: what happens when the app starts without a file, tabs or windows, and the default app for text and code
+- General: what happens when the app starts without a file, tabs or windows, the default app for text and code, and the command `bleistift` for the Terminal
 - Files: saving automatically, how many earlier versions are kept, tidying up when saving, and encoding and line endings for new documents
 - Appearance: font, line height (from +0% to +100% over what the font needs, +20% by default), defaults for new windows, highlighting of syntax, Markdown, the current line, and occurrences of the selected word, and changes in the ruler
 - Editing: tab width and indentation, closing brackets automatically, Page Up/Down, Home, and End, and the wrap column

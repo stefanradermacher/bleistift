@@ -1,0 +1,5 @@
+"SU_TITLE" = "Befehl „bleistift“ für das Terminal";
+"CHOICE_COMMAND_TITLE" = "Befehl bleistift";
+"CHOICE_COMMAND_DESCRIPTION" = "Öffnet Dateien aus dem Terminal in Bleistift, zum Beispiel mit bleistift notizen.txt.";
+"CHOICE_SHORT_TITLE" = "Kurzbefehl b";
+"CHOICE_SHORT_DESCRIPTION" = "Zusätzlich b als Abkürzung, also b notizen.txt. Gibt es schon einen Befehl b, bleibt er unverändert.";

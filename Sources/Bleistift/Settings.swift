@@ -81,6 +81,14 @@ private struct GeneralSettings: View {
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
+
+            Section {
+                CommandLineToolSettingsRow()
+            } footer: {
+                Text("Mit dem Befehl bleistift öffnest du Dateien aus dem Terminal.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
         }
         .formStyle(.grouped)
         .scrollDisabled(true)

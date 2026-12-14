@@ -1,0 +1,139 @@
+#!/bin/sh
+# Copyright 2026 Stefan Radermacher
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# bleistift: opens files in Bleistift from the command line.
+#
+#   bleistift notes.txt         opens a file, and creates it if it does not exist yet
+#   bleistift *.log             opens several files
+#   git diff | bleistift        opens what comes from a pipe as a new text
+#   bleistift                   brings Bleistift to the front
+#   bleistift --uninstall       removes the command again
+#
+# Bleistift opens the files through Launch Services, as from a double-click in the Finder; the
+# app's sandbox lets it work on exactly these files.
+
+# The version of this command; Bleistift expects the one in its Info.plist and tells when a newer
+# one is available.
+VERSION=1
+BUNDLE_ID=com.stefanradermacher.bleistift
+
+case "$(defaults read -g AppleLanguages 2>/dev/null | sed -n 2p)" in
+    *de*) german=1 ;;
+    *) german= ;;
+esac
+
+# say "German" "English": prints the text in the language of the system.
+say() {
+    if [ -n "$german" ]; then printf '%s\n' "$1"; else printf '%s\n' "$2"; fi
+}
+
+usage() {
+    say "Öffnet Dateien in Bleistift.
+
+Aufruf:
+  bleistift Datei …     öffnet die Dateien; fehlende legt der Befehl leer an
+  Befehl | bleistift    öffnet die Ausgabe eines Befehls als neuen Text
+  bleistift             holt Bleistift nach vorn
+
+Optionen:
+  -h, --help            zeigt diese Hilfe
+  -v, --version         zeigt die Version
+  --uninstall           entfernt den Befehl wieder (fragt nach dem Passwort)" "Opens files in Bleistift.
+
+Usage:
+  bleistift file …      opens the files; missing ones are created empty
+  command | bleistift   opens the output of a command as a new text
+  bleistift             brings Bleistift to the front
+
+Options:
+  -h, --help            shows this help
+  -v, --version         shows the version
+  --uninstall           removes the command again (asks for the password)"
+}
+
+# Removes what the package installed: this command, the short command b if it points here, and
+# the note in /Library/Preferences that tells Bleistift the installed version.
+uninstall() {
+    say "Entferne den Befehl bleistift aus /usr/local/bin; sudo fragt dazu nach deinem Passwort." \
+        "Removing the command bleistift from /usr/local/bin; sudo asks for your password."
+    files="/usr/local/bin/bleistift /Library/Preferences/com.stefanradermacher.bleistift.cli.plist"
+    [ "$(readlink /usr/local/bin/b 2>/dev/null)" = bleistift ] && files="$files /usr/local/bin/b"
+    # shellcheck disable=SC2086
+    sudo rm -f $files || exit 1
+    sudo pkgutil --forget com.stefanradermacher.bleistift.cli >/dev/null 2>&1
+    sudo pkgutil --forget com.stefanradermacher.bleistift.cli.b >/dev/null 2>&1
+    say "Erledigt." "Done."
+}
+
+# The installed app, for its version of this command: the usual places first, then Spotlight.
+app_path() {
+    for app in /Applications/Bleistift.app "$HOME/Applications/Bleistift.app"; do
+        [ -d "$app" ] && { printf '%s\n' "$app"; return; }
+    done
+    mdfind "kMDItemCFBundleIdentifier == '$BUNDLE_ID'" 2>/dev/null | head -n 1
+}
+
+check_version() {
+    app=$(app_path)
+    [ -n "$app" ] || return
+    expected=$(plutil -extract BleistiftCommandLineToolVersion raw "$app/Contents/Info.plist" 2>/dev/null)
+    case "$expected" in
+        ''|*[!0-9]*) return ;;
+    esac
+    if [ "$expected" -gt "$VERSION" ]; then
+        say "Hinweis: Es gibt eine neue Version dieses Befehls. In Bleistift lädt sie der Menübefehl Bleistift → Befehlszeilen-Werkzeug installieren …" \
+            "Note: A new version of this command is available. In Bleistift, the menu command Bleistift → Install Command Line Tool… downloads it." >&2
+    fi
+}
+
+while [ $# -gt 0 ]; do
+    case "$1" in
+        -h|--help) usage; exit 0 ;;
+        -v|--version) printf 'bleistift %s\n' "$VERSION"; exit 0 ;;
+        --uninstall) uninstall; exit 0 ;;
+        --) shift; break ;;
+        -?*) say "bleistift: unbekannte Option $1" "bleistift: unknown option $1" >&2; usage >&2; exit 2 ;;
+        *) break ;;
+    esac
+done
+
+check_version
+
+if [ $# -eq 0 ]; then
+    if [ -t 0 ]; then
+        open -b "$BUNDLE_ID" || exit 1
+        exit 0
+    fi
+    # Text from a pipe goes into a file of its own, which Bleistift opens like any other.
+    temp=${TMPDIR:-/tmp}
+    folder=$(mktemp -d "${temp%/}/bleistift.XXXXXX") || exit 1
+    file="$folder/stdin.txt"
+    cat > "$file" || exit 1
+    open -b "$BUNDLE_ID" "$file" || exit 1
+    exit 0
+fi
+
+for file in "$@"; do
+    if [ ! -e "$file" ]; then
+        folder=$(dirname -- "$file")
+        if [ ! -d "$folder" ]; then
+            say "bleistift: Den Ordner „$folder“ gibt es nicht." "bleistift: The folder “$folder” does not exist." >&2
+            exit 1
+        fi
+        : > "$file" || exit 1
+    fi
+done
+
+open -b "$BUNDLE_ID" -- "$@" || exit 1

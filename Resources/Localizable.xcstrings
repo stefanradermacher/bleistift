@@ -11,6 +11,16 @@
         }
       }
     },
+    "Aktualisieren …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update…"
+          }
+        }
+      }
+    },
     "Als Log-Datei anzeigen" : {
       "localizations" : {
         "en" : {
@@ -21,12 +31,52 @@
         }
       }
     },
+    "Befehl „bleistift“ installieren?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Install the Command “bleistift”?"
+          }
+        }
+      }
+    },
+    "Befehlszeile:" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Command line:"
+          }
+        }
+      }
+    },
+    "Befehlszeilen-Werkzeug installieren …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Install Command Line Tool…"
+          }
+        }
+      }
+    },
     "Beim Öffnen einer Log-Datei den Modus erklären" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Explain the mode when a log file opens"
+          }
+        }
+      }
+    },
+    "Bleistift lädt dazu ein Installationspaket von GitHub in den Download-Ordner. Öffne es dort: Das Installationsprogramm von macOS legt den Befehl nach /usr/local/bin und fragt dafür nach deinem Passwort. Unter „Anpassen“ lässt sich zusätzlich der Kurzbefehl b wählen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For this, Bleistift downloads an installer package from GitHub into your Downloads folder. Open it there: the macOS installer puts the command into /usr/local/bin and asks for your password to do so. “Customize” also offers the short command b."
           }
         }
       }
@@ -61,6 +111,16 @@
         }
       }
     },
+    "Der Befehl „bleistift“ ist installiert" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Command “bleistift” Is Installed"
+          }
+        }
+      }
+    },
     "Die Datei ist nur zum Lesen geöffnet, damit sie nicht versehentlich geändert wird." : {
       "localizations" : {
         "en" : {
@@ -91,6 +151,36 @@
         }
       }
     },
+    "Herunterladen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download"
+          }
+        }
+      }
+    },
+    "Installieren …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Install…"
+          }
+        }
+      }
+    },
+    "Installiert ist Version %lld, mit dieser Version von Bleistift kommt Version %lld." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version %1$lld is installed; this version of Bleistift comes with version %2$lld."
+          }
+        }
+      }
+    },
     "Log" : {
       "localizations" : {
         "en" : {
@@ -117,6 +207,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "macOS asks for each format separately, so for all formats several times in a row. If you decline once, Bleistift stops asking. CSV is not part of “All Formats”, as tables are usually better off in a spreadsheet. Bleistift does not offer HTML: macOS ties it to the default browser, so links would end up in Bleistift. Reset gives a format back to the app it had before, otherwise TextEdit."
+          }
+        }
+      }
+    },
+    "Mit dem Befehl bleistift öffnest du Dateien aus dem Terminal, zum Beispiel mit bleistift notizen.txt. Fehlende Dateien legt er an, und git diff | bleistift öffnet die Ausgabe eines Befehls als neuen Text." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The command bleistift opens files from the Terminal, for example with bleistift notes.txt. It creates missing files, and git diff | bleistift opens the output of a command as a new text."
+          }
+        }
+      }
+    },
+    "Mit dem Befehl bleistift öffnest du Dateien aus dem Terminal." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The command bleistift opens files from the Terminal."
           }
         }
       }
@@ -157,6 +267,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Add Pattern"
+          }
+        }
+      }
+    },
+    "Neue Version des Befehls „bleistift“" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Version of the Command “bleistift”"
+          }
+        }
+      }
+    },
+    "nicht installiert" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "not installed"
           }
         }
       }
@@ -207,6 +337,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Switch under View → Read Only"
+          }
+        }
+      }
+    },
+    "Version %lld liegt in /usr/local/bin. Entfernen lässt er sich im Terminal mit bleistift --uninstall, zusammen mit dem Kurzbefehl b." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version %lld is in /usr/local/bin. To remove it, together with the short command b, run bleistift --uninstall in the Terminal."
+          }
+        }
+      }
+    },
+    "Version %lld, neu: %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version %1$lld, new: %2$lld"
           }
         }
       }

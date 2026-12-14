@@ -392,6 +392,10 @@ final class EditorViewController: NSViewController, NSMenuItemValidation, NSSpli
                 view.window?.makeKeyAndOrderFront(nil)
             case "offer":
                 if let window = view.window { DefaultAppOffer.showOffer(in: window) }
+            case "cli":
+                // cli:/some/path — whether the sandbox lets the app read a file there, and the status
+                let readable = FileManager.default.contents(atPath: argument.isEmpty ? CommandLineTool.receiptPath : argument) != nil
+                NSLog("DEBUGSCRIPT cli readable=%d status=%@", readable ? 1 : 0, String(describing: CommandLineTool.status))
             case "formats":
                 let sheet = NSHostingController(rootView: DefaultAppFormatsView())
                 presentAsSheet(sheet)

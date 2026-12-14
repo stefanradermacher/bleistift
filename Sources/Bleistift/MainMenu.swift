@@ -57,6 +57,7 @@ enum MainMenu {
         menu.addItem(item(String(localized: "Über \(appName)"), #selector(AppDelegate.showAbout(_:))))
         menu.addItem(.separator())
         menu.addItem(item(String(localized: "Einstellungen …"), #selector(AppDelegate.showSettings(_:)), ","))
+        menu.addItem(item(String(localized: "Befehlszeilen-Werkzeug installieren …"), #selector(AppDelegate.installCommandLineTool(_:))))
         menu.addItem(.separator())
         let services = NSMenu(title: String(localized: "Dienste"))
         menu.addItem(submenu(services))

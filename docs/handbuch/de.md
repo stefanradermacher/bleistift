@@ -97,6 +97,14 @@ In Log-Dateien sind Fehler und Ausnahmen rot, Warnungen orange, INFO blau, DEBUG
 
 Öffnest du eine Log-Datei, erklärt ein Hinweis den Modus, einmal je Start von Bleistift; mit „Nicht mehr anzeigen“ bleibt er weg. Zurück holt ihn „Einstellungen → Log-Dateien → Beim Öffnen einer Log-Datei den Modus erklären“.
 
+## Aus dem Terminal öffnen
+
+Mit dem Befehl `bleistift` öffnest du Dateien aus dem Terminal: `bleistift notizen.txt` öffnet eine Datei und legt sie an, wenn es sie noch nicht gibt, `bleistift *.log` öffnet mehrere, und `git diff | bleistift` öffnet die Ausgabe eines Befehls als neuen Text. Ohne Datei holt `bleistift` die App nach vorn, `bleistift --help` erklärt den Rest.
+
+Installiert wird der Befehl mit „Bleistift → Befehlszeilen-Werkzeug installieren …“. Bleistift lädt dazu ein Installationspaket aus dem Bleistift-Projekt auf GitHub in den Download-Ordner; von Apple geprüft, öffnet es sich ohne Warnung. Das Installationsprogramm von macOS legt den Befehl nach `/usr/local/bin` und fragt dafür nach deinem Passwort. Unter „Anpassen“ wählst du zusätzlich den Kurzbefehl `b`; gibt es schon einen Befehl `b`, bleibt er unverändert. Am Ende bietet macOS an, das Paket in den Papierkorb zu legen.
+
+Ob der Befehl installiert ist, zeigt „Einstellungen → Allgemein → Befehlszeile“. Bringt ein Update von Bleistift eine neue Version des Befehls mit, steht dort „Aktualisieren …“, und auch der Befehl selbst weist im Terminal darauf hin. `bleistift --uninstall` entfernt ihn wieder.
+
 # Die Sitzung
 
 Viele Mac-Apps überlassen es macOS, nach dem Neustart wieder zu öffnen, was offen war. Ob das klappt, hängt von Systemeinstellungen und der Art des Beendens ab. Bleistift führt deshalb eine eigene Sitzung: alle Fenster mit ihren Tabs, die Dateien darin und alle ungesicherten Texte.
@@ -319,7 +327,7 @@ Unten im Fenster stehen Zeile und Spalte, die Größe der Auswahl, Sprache, Einr
 
 ## Einstellungen
 
-- Allgemein: was beim Start ohne Datei geschieht, Tabs oder Fenster und die Standard-App für Text und Code
+- Allgemein: was beim Start ohne Datei geschieht, Tabs oder Fenster, die Standard-App für Text und Code und der Befehl `bleistift` für das Terminal
 - Dateien: automatisches Sichern, wie viele frühere Fassungen bleiben, Aufräumen beim Sichern, Kodierung und Zeilenenden für neue Dokumente
 - Darstellung: Schrift, Zeilenhöhe (von +0 % bis +100 % über das, was die Schrift braucht, voreingestellt +20 %), Vorgaben für neue Fenster, Hervorhebung von Syntax, Markdown, aktueller Zeile und Vorkommen des ausgewählten Worts, Änderungen im Lineal
 - Bearbeiten: Tabbreite und Einrückung, Klammern automatisch schließen, Bild ↑/↓, Pos1 und Ende, Umbruchspalte

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The installer for the command bleistift; scripts/make_cli_pkg.sh fills in @VERSION@. -->
+<installer-gui-script minSpecVersion="2">
+    <title>SU_TITLE</title>
+    <welcome file="welcome.html" mime-type="text/html"/>
+    <conclusion file="conclusion.html" mime-type="text/html"/>
+    <options customize="allow" require-scripts="false" hostArchitectures="arm64,x86_64"/>
+    <domains enable_anywhere="false" enable_currentUserHome="false" enable_localSystem="true"/>
+    <volume-check>
+        <allowed-os-versions>
+            <os-version min="15.0"/>
+        </allowed-os-versions>
+    </volume-check>
+    <choices-outline>
+        <line choice="command"/>
+        <line choice="short"/>
+    </choices-outline>
+    <choice id="command" title="CHOICE_COMMAND_TITLE" description="CHOICE_COMMAND_DESCRIPTION" enabled="false" selected="true">
+        <pkg-ref id="com.stefanradermacher.bleistift.cli"/>
+    </choice>
+    <choice id="short" title="CHOICE_SHORT_TITLE" description="CHOICE_SHORT_DESCRIPTION" start_selected="false">
+        <pkg-ref id="com.stefanradermacher.bleistift.cli.b"/>
+    </choice>
+    <pkg-ref id="com.stefanradermacher.bleistift.cli" version="@VERSION@" onConclusion="none">command.pkg</pkg-ref>
+    <pkg-ref id="com.stefanradermacher.bleistift.cli.b" version="@VERSION@" onConclusion="none">short.pkg</pkg-ref>
+    <product id="com.stefanradermacher.bleistift.cli" version="@VERSION@"/>
+</installer-gui-script>

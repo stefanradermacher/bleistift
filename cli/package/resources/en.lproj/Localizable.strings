@@ -1,0 +1,5 @@
+"SU_TITLE" = "Command “bleistift” for the Terminal";
+"CHOICE_COMMAND_TITLE" = "Command bleistift";
+"CHOICE_COMMAND_DESCRIPTION" = "Opens files in Bleistift from the Terminal, for example with bleistift notes.txt.";
+"CHOICE_SHORT_TITLE" = "Short command b";
+"CHOICE_SHORT_DESCRIPTION" = "Adds b as an abbreviation, as in b notes.txt. If a command b exists already, it stays as it is.";
