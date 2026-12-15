@@ -22,7 +22,7 @@
 
 Bleistift is a native editor for plain text that you often reshape, for notes and documents in Markdown, and just as much for source code. Not an IDE, but a tool for writing.
 
-> “Bleistift” is the German word for “pencil”.
+> “Bleistift” [ˈblaɪ̯ʃtɪft] is the German word for “pencil”.
 
 ## Features
 
