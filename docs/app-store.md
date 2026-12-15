@@ -283,6 +283,7 @@ Die Reihenfolge ist wichtig, weil der erste Verbrauchsartikel nur zusammen mit e
 ## Nach der Freigabe
 
 - [ ] `README.md` und `README.de.md`: „Coming soon to the Mac App Store“ bzw. „Bald im Mac App Store“ durch den Link zum Store ersetzen (wie bei Leser) und die Zukunftsform auflösen („will be free“, „There will be no ads“, „will be distributed“ bzw. „wird kostenlos sein“, „wird es … geben“).
+- [ ] GitHub-Profil-README (Repository `stefanradermacher/stefanradermacher`): Status in der Tabelle von „Coming soon“ auf „Available“ ändern.
 - [ ] Webseite: In `projects/assets/js/app.js` des Homepage-Repos die Version in `VERSIONS` eintragen (Eintrag `bleistift`), auf der Kachel „in Arbeit“ durch den Store-Status ersetzen und auf der Produktseite den Knopf „App Store: demnächst“ durch den Link zum Store.
 - [ ] Webseite: Hilfe-Abschnitt „Quellcode“ mit dem Link zum Repo.
 - [ ] Die geänderten Dateien hochladen.
