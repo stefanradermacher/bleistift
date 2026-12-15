@@ -124,3 +124,7 @@ Das App-Icon und das Dokumentsymbol zeichnet `scripts/make_icon.swift`: das App-
 - `Resources/`: Asset-Katalog mit App-Icon und Akzentfarbe, Dokumentsymbol, Lokalisierung, `PrivacyInfo.xcprivacy`, die mitgelieferten Sprachen in `Languages/`
 - `Config/`: `Info.plist`, Entitlements, Build-Einstellungen
 - `docs/`: Konzept, Format der Sprachdefinitionen (`sprachen.md`), App-Store-Unterlagen, Handbuch (`handbuch/` und die PDFs)
+
+## Vorschaubild für GitHub
+
+`./scripts/make_social_preview.sh` erzeugt `docs/social-preview.png` (1280 × 640 Pixel) aus dem App-Symbol, dem Namen, dem Claim, dem Monogramm und einem englischen Screenshot. Nötig sind `rsvg-convert` und ImageMagick (`brew install librsvg imagemagick`). Hochgeladen wird das Bild von Hand unter Settings → General → Social preview des Repositories. Ändern sich Claim oder Screenshot, die Werte oben im Skript anpassen, neu erzeugen und neu hochladen.
