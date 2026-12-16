@@ -89,7 +89,7 @@ Jede Regel kann außerdem `ignoreCase: true` haben.
 
 - Die App geht jede Zeile von links nach rechts durch. An jeder Stelle gewinnt die Regel, die am **frühesten** in der Zeile trifft; treffen mehrere an derselben Stelle, die **zuerst aufgeführte**. Der Treffer wird gefärbt, dahinter geht es weiter. Was in einem Kommentar oder einer Zeichenkette steht, wird also nicht noch einmal als Schlüsselwort gefärbt.
 - Deshalb gehören Kommentare und Zeichenketten nach oben, allgemeine Muster wie Namen mit großem Anfangsbuchstaben nach unten.
-- Reguläre Ausdrücke folgen `NSRegularExpression` (ICU). `^` und `$` stehen für Anfang und Ende der Zeile. Ein Muster trifft nie über ein Zeilenende hinweg; mehrzeilig sind nur Bereiche.
+- Reguläre Ausdrücke folgen `NSRegularExpression` (ICU). `^` und `$` stehen für Anfang und Ende der Zeile; in `match` und `begin` trifft `^` auch direkt hinter dem vorigen Treffer. Ein Muster trifft nie über ein Zeilenende hinweg; mehrzeilig sind nur Bereiche.
 - Ob eine Zeile in einem Kommentar oder einer Zeichenkette beginnt, ergibt sich aus den Zeilen davor. Dafür schaut die App nur auf Bereiche und auf Muster mit `scope: comment` oder `scope: string`. Ein Muster, das den Anfang eines Bereichs verdecken soll (etwa `'//.*$'` vor einem `/*` im Zeilenkommentar), muss deshalb einen dieser beiden Scopes haben.
 - Treffer der Länge null zählen nicht.
 

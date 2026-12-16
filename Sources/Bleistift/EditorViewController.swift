@@ -538,6 +538,14 @@ final class EditorViewController: NSViewController, NSMenuItemValidation, NSSpli
                 default: document.checkForExternalChange()
                 }
                 NSLog("DEBUGSCRIPT external %@ → %@ edited=%d", argument, String(describing: document.externalChange), document.isDocumentEdited ? 1 : 0)
+            case "tokens":
+                // Each line with its colored parts, for testing language definitions.
+                for line in 1...document.lineIndex.lineCount {
+                    let parts = document.highlighter.tokens(forLine: line).map {
+                        "\($0.scope.rawValue)‹\((textView.string as NSString).substring(with: $0.range))›"
+                    }
+                    NSLog("DEBUGSCRIPT %d %@", line, parts.joined(separator: " "))
+                }
             case "outline":
                 let (items, current) = currentOutlineIndex
                 NSLog("DEBUGSCRIPT outline current=%@ %@", current.map(String.init) ?? "-",

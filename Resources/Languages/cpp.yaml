@@ -1,0 +1,60 @@
+# C++. Das Format der Sprachdefinitionen beschreibt docs/sprachen.md im Quellcode von Bleistift.
+# Headerdateien (.h) stehen hier und nicht bei C, weil die Regeln für beide Sprachen passen.
+name: C++
+extensions: [cpp, cc, cxx, c++, hpp, hh, hxx, h++, h, ipp, tpp, inl, ixx, cppm]
+comment:
+  line: '//'
+  block: ['/*', '*/']
+indent:
+  width: 4
+outline:
+  - match: '^[ \t]*#[ \t]*pragma[ \t]+mark[ \t]+-?[ \t]*(\S.*)$'
+  - match: '^[ \t]*//[ \t]*MARK:[ \t]*-?[ \t]*(.+)$'
+    inComment: true
+  - match: '^[ \t]*(?:template[ \t]*<[^\n;{]*>[ \t]*)?(?:(?:typedef|static|const|inline|export)[ \t]+)*((?:class|struct|union|namespace|concept|enum(?:[ \t]+(?:class|struct))?)[ \t]+(?:[A-Z][A-Z0-9_]*[ \t]+)?\w[\w:]*)(?:[ \t]+final)?\s*(?::[^;{}()=]*)?\{'
+  # Funktionen mit Rumpf, auch Konstruktoren mit Initialisierungsliste; Deklarationen mit ; zählen nicht.
+  - match: '^(?<!,\n)[ \t]*(?!(?:else|return|case|new|delete|throw|co_return|co_await|co_yield|do)\b)(?:[A-Za-z_][\w \t*&:<>,\[\]]*[ \t*&>\]])??((?!(?:if|for|while|switch|catch|return|sizeof|decltype|alignas|constexpr|requires)\b)(?:[A-Za-z_][\w:]*::)?(?:operator[ \t]*(?:\(\)|[^\s\w(]{1,3}|[\w:]+[ \t]*[*&]?)|~?[A-Za-z_]\w*)[ \t]*\((?:[^;{}()]++|\([^;{}()]*+\))*+\))(?:\s*(?:const|volatile|noexcept(?:\([^)\n]*\))?|override|final|mutable|try|&&?|[A-Z_][A-Z0-9_]{2,}\b(?:\([^)\n]*\))?))*+(?:\s*->[^;{}=]*)?(?:\s*:(?!:)[^;{}]*)?\s*\{'
+rules:
+  - scope: comment
+    begin: '/\*'
+    end: '\*/'
+  - scope: comment
+    match: '//.*$'
+  # Roh-Zeichenketten: R"(…)" und R"name(…)name"
+  - scope: string
+    begin: '\b(?:u8|[uUL])?R"\('
+    end: '\)"'
+  - scope: string
+    begin: '\b(?:u8|[uUL])?R"[^()\\\s"]+\('
+    end: '\)[^()\\\s"]+"'
+  - scope: string
+    begin: '(?:\b(?:u8|[uUL]))?"'
+    end: '"'
+    escape: '\'
+    multiline: false
+  - scope: string
+    match: '(?:\b(?:u8|[uUL]))?''(?:\\.[^''\n]*|[^''\\\n]{1,4})'''
+  - scope: attribute
+    match: '#[ \t]*(?:include|import|include_next|embed)[ \t]*<[^>\n]*>'
+  - scope: attribute
+    match: '#[ \t]*(?:define|undef|include|include_next|import|embed|ifdef|ifndef|if|elifdef|elifndef|elif|else|endif|error|warning|pragma|line)\b|\[\[[^\]\n]*\]\]'
+  - scope: keyword
+    words: [alignas, alignof, and, and_eq, asm, auto, bitand, bitor, bool, break, case, catch, char, char8_t,
+            char16_t, char32_t, class, co_await, co_return, co_yield, compl, concept, const, const_cast, consteval,
+            constexpr, constinit, continue, decltype, default, delete, do, double, dynamic_cast, else, enum,
+            explicit, export, extern, final, float, for, friend, goto, if, inline, int, long, mutable, namespace,
+            new, noexcept, not, not_eq, operator, or, or_eq, override, private, protected, public, register,
+            reinterpret_cast, requires, restrict, return, short, signed, sizeof, static, static_assert, static_cast,
+            struct, switch, template, this, thread_local, throw, try, typedef, typeid, typename, union, unsigned,
+            using, virtual, void, volatile, wchar_t, while, xor, xor_eq]
+  - scope: constant
+    words: ['true', 'false', nullptr, 'NULL']
+  - scope: number
+    match: '(?:\b|(?<!\w)(?=\.\d))(?:0[xX][0-9A-Fa-f''.]+(?:[pP][+-]?\d+)?|0[bB][01'']+|(?:\d[\d'']*(?:\.[\d'']*)?|\.\d[\d'']*)(?:[eE][+-]?\d+)?)(?:[uUlLfFzZ]+|_\w+)?(?!\w)'
+  - scope: function
+    match: '\b([A-Za-z_]\w*)(?=[ \t]*\()'
+    group: 1
+  - scope: constant
+    match: '\b[A-Z][A-Z0-9_]+\b'
+  - scope: type
+    match: '\b(?:[A-Z]\w*|\w+_t)\b'

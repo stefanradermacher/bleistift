@@ -227,7 +227,7 @@ In a Markdown file, “View → Markdown Preview” (⌥⌘P) shows beside the t
 
 # Code
 
-Bleistift recognizes the language of a file from its name, extension, or first line and colors it accordingly. It comes with Swift, Markdown, PHP, JavaScript and TypeScript, Python, JSON, YAML, INI and TOML, Shell, HTML, XML, CSS, SQL, Lua, and log files. The language can be chosen under “Format → Language” or in the status bar.
+Bleistift recognizes the language of a file from its name, extension, or first line and colors it accordingly. It comes with Swift, Markdown, PHP, JavaScript and TypeScript, Python, JSON, YAML, INI and TOML, Shell, HTML, XML, CSS, SQL, Lua, C, C++, Java, TeX/LaTeX, and log files. Header files (.h) count as C++, whose rules fit C as well. The language can be chosen under “Format → Language” or in the status bar.
 
 ![Swift with syntax highlighting, line numbers, and bookmarks](docs/screenshots/en/1-code.png)
 

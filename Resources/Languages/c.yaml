@@ -1,0 +1,50 @@
+# C. Das Format der Sprachdefinitionen beschreibt docs/sprachen.md im Quellcode von Bleistift.
+# Headerdateien (.h) erkennt C++ (cpp.yaml), dessen Regeln auch für C passen.
+name: C
+extensions: [c]
+comment:
+  line: '//'
+  block: ['/*', '*/']
+indent:
+  width: 4
+outline:
+  - match: '^[ \t]*#[ \t]*pragma[ \t]+mark[ \t]+-?[ \t]*(\S.*)$'
+  - match: '^[ \t]*//[ \t]*MARK:[ \t]*-?[ \t]*(.+)$'
+    inComment: true
+  - match: '^[ \t]*(?:(?:typedef|static|const)[ \t]+)*((?:struct|union|enum)[ \t]+\w+)\s*\{'
+  # Funktionen mit Rumpf; Deklarationen mit ; am Ende zählen nicht.
+  - match: '^(?:[A-Za-z_][\w \t*]*[ \t*])??((?!(?:if|for|while|switch|return|sizeof)\b)[A-Za-z_]\w*[ \t]*\((?:[^;{}()]++|\([^;{}()]*+\))*+\))\s*\{'
+rules:
+  - scope: comment
+    begin: '/\*'
+    end: '\*/'
+  - scope: comment
+    match: '//.*$'
+  - scope: string
+    begin: '(?:\b(?:u8|[uUL]))?"'
+    end: '"'
+    escape: '\'
+    multiline: false
+  - scope: string
+    match: '(?:\b(?:u8|[uUL]))?''(?:\\.[^''\n]*|[^''\\\n]{1,4})'''
+  - scope: attribute
+    match: '#[ \t]*(?:include|import|include_next|embed)[ \t]*<[^>\n]*>'
+  - scope: attribute
+    match: '#[ \t]*(?:define|undef|include|include_next|import|embed|ifdef|ifndef|if|elifdef|elifndef|elif|else|endif|error|warning|pragma|line)\b|\[\[[^\]\n]*\]\]'
+  - scope: keyword
+    words: [alignas, alignof, auto, bool, break, case, char, const, constexpr, continue, default, do, double, else,
+            enum, extern, float, for, goto, if, inline, int, long, register, restrict, return, short, signed, sizeof,
+            static, static_assert, struct, switch, thread_local, typedef, typeof, typeof_unqual, union, unsigned,
+            void, volatile, while, _Alignas, _Alignof, _Atomic, _BitInt, _Bool, _Complex, _Generic, _Imaginary,
+            _Noreturn, _Static_assert, _Thread_local, asm]
+  - scope: constant
+    words: ['true', 'false', nullptr, 'NULL']
+  - scope: number
+    match: '(?:\b|(?<!\w)(?=\.\d))(?:0[xX][0-9A-Fa-f''.]+(?:[pP][+-]?\d+)?|0[bB][01'']+|(?:\d[\d'']*(?:\.[\d'']*)?|\.\d[\d'']*)(?:[eE][+-]?\d+)?)[uUlLfFzZ]*(?!\w)'
+  - scope: function
+    match: '\b([A-Za-z_]\w*)(?=[ \t]*\()'
+    group: 1
+  - scope: constant
+    match: '\b[A-Z][A-Z0-9_]+\b'
+  - scope: type
+    match: '\b(?:[A-Z]\w*|\w+_t)\b'

@@ -140,7 +140,9 @@ final class SyntaxHighlighter {
         let escapeUnit = escape.flatMap { $0.utf16.first }
         var position = start
         while position <= limit {
-            guard let match = end.firstMatch(in: string, options: [], range: NSRange(location: position, length: limit - position)) else {
+            // ^ means the start of the line, not the place where the search starts: behind a
+            // $$ at the end of a line there is no empty line yet.
+            guard let match = end.firstMatch(in: string, options: [.withoutAnchoringBounds, .withTransparentBounds], range: NSRange(location: position, length: limit - position)) else {
                 return nil
             }
             if let escapeUnit {

@@ -1,0 +1,83 @@
+# TeX und LaTeX. Das Format der Sprachdefinitionen beschreibt docs/sprachen.md im Quellcode von Bleistift.
+name: TeX/LaTeX
+extensions: [tex, latex, ltx, sty, cls, dtx, ins, tikz]
+comment:
+  line: '%'
+indent:
+  width: 2
+# Anführungszeichen schließen sich nicht selbst: ' ist Apostroph oder Teil von ''.
+quotes: ''
+outline:
+  # Die Ebene ist die Länge der Gruppe 1; sie umfasst deshalb nur ein Stück des Befehls.
+  - match: '^[ \t]*\\()part\*?[ \t]*(?:\[[^\]\n]*\])?\{((?:[^{}\n]++|\{[^{}\n]*\})*+)\}'
+    level: 1
+    name: 2
+  - match: '^[ \t]*\\(c)hapter\*?[ \t]*(?:\[[^\]\n]*\])?\{((?:[^{}\n]++|\{[^{}\n]*\})*+)\}'
+    level: 1
+    name: 2
+  - match: '^[ \t]*\\(se)ction\*?[ \t]*(?:\[[^\]\n]*\])?\{((?:[^{}\n]++|\{[^{}\n]*\})*+)\}'
+    level: 1
+    name: 2
+  - match: '^[ \t]*\\(sub)section\*?[ \t]*(?:\[[^\]\n]*\])?\{((?:[^{}\n]++|\{[^{}\n]*\})*+)\}'
+    level: 1
+    name: 2
+  - match: '^[ \t]*\\(subs)ubsection\*?[ \t]*(?:\[[^\]\n]*\])?\{((?:[^{}\n]++|\{[^{}\n]*\})*+)\}'
+    level: 1
+    name: 2
+  - match: '^[ \t]*\\(parag)raph\*?[ \t]*(?:\[[^\]\n]*\])?\{((?:[^{}\n]++|\{[^{}\n]*\})*+)\}'
+    level: 1
+    name: 2
+  - match: '^[ \t]*\\(subpar)agraph\*?[ \t]*(?:\[[^\]\n]*\])?\{((?:[^{}\n]++|\{[^{}\n]*\})*+)\}'
+    level: 1
+    name: 2
+rules:
+  # Wörtlicher Text: Darin gelten % und $ nicht.
+  - scope: comment
+    begin: '\\begin\{comment\}'
+    end: '\\end\{comment\}'
+  - scope: code
+    begin: '\\begin\{(?:[BL]?[vV]erbatim|lstlisting|minted|filecontents)\*?\}'
+    end: '\\end\{(?:[BL]?[vV]erbatim|lstlisting|minted|filecontents)\*?\}'
+  - scope: string
+    match: '\\(?:verb|lstinline)\*?([^A-Za-z\s*{\[]).*?\1'
+  # Mathematik. Eine Formel endet spätestens an einer Leerzeile, wie in TeX.
+  # Vor % beginnt keine: In Paketen steht dort meist das Zeichen selbst, etwa in \@makeother\[%.
+  - scope: string
+    begin: '\\\[(?!%)'
+    end: '\\\]|^[ \t]*$'
+    escape: '\'
+  - scope: string
+    begin: '\\\('
+    end: '\\\)'
+    escape: '\'
+    multiline: false
+  # Maskierte Zeichen wie \% und \$ bleiben ohne Farbe (Gruppe 1 trifft nie), verdecken aber
+  # den Kommentar oder die Formel, die sonst dort begänne. Dafür muss der Scope string sein.
+  - scope: string
+    match: '\\(?:[^A-Za-z@]|(?!)(x))'
+    group: 1
+  - scope: string
+    begin: '\$\$'
+    end: '\$\$|^[ \t]*$'
+    escape: '\'
+  - scope: string
+    begin: '\$(?!%)'
+    end: '\$|^[ \t]*$'
+    escape: '\'
+  - scope: comment
+    match: '%.*$'
+  - scope: heading
+    match: '\\(?:part|chapter|(?:sub){0,2}section|(?:sub)?paragraph)\*?[ \t]*(?:\[[^\]\n]*\])?\{(?:[^{}\n]++|\{[^{}\n]*\})*+\}'
+  - scope: tag
+    match: '\\(?:begin|end)[ \t]*\{[^{}\n]*\}'
+  - scope: link
+    match: '\\(?:url|path|href)\{([^{}\n]*)\}'
+    group: 1
+  - scope: keyword
+    match: '\\(?:documentclass|documentstyle|usepackage|RequirePackage|LoadClass|ProvidesPackage|ProvidesClass|NeedsTeXFormat|input|include|includeonly|includegraphics|bibliography|bibliographystyle|addbibresource|printbibliography|(?:re)?newcommand|providecommand|(?:re)?newenvironment|New(?:Document)?Command|(?:New|Renew|Provide|Declare)Document(?:Command|Environment)|newtheorem|newcounter|newlength|setcounter|setlength|addtocounter|addtolength|[egx]?def|let|newif|if[A-Za-z@]*|else|fi|or|loop|repeat|begin|end|begingroup|endgroup|bgroup|egroup|global|long|outer|protected|expandafter|noexpand|makeatletter|makeatother|label|(?:eq|page|auto|name|[cC])?ref|[A-Za-z]*cite[A-Za-z]*|bibitem|footnote|caption|item|title|author|date|maketitle|tableofcontents)(?![A-Za-z@])\*?'
+  - scope: function
+    match: '\\[A-Za-z@]+\*?'
+  - scope: variable
+    match: '#+\d'
+  - scope: number
+    match: '(?<![\w.])\d+(?:[.,]\d+)?(?:pt|em|ex|mm|cm|in|bp|pc|dd|cc|sp|mu)?\b'

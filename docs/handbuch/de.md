@@ -238,7 +238,7 @@ In einer Markdown-Datei zeigt „Darstellung → Markdown-Vorschau“ (⌥⌘P) 
 
 # Code
 
-Bleistift erkennt die Sprache einer Datei an Name, Endung oder erster Zeile und färbt sie entsprechend. Mitgeliefert werden Swift, Markdown, PHP, JavaScript und TypeScript, Python, JSON, YAML, INI und TOML, Shell, HTML, XML, CSS, SQL, Lua und Log-Dateien. Die Sprache lässt sich unter „Format → Sprache“ oder in der Statusleiste wählen.
+Bleistift erkennt die Sprache einer Datei an Name, Endung oder erster Zeile und färbt sie entsprechend. Mitgeliefert werden Swift, Markdown, PHP, JavaScript und TypeScript, Python, JSON, YAML, INI und TOML, Shell, HTML, XML, CSS, SQL, Lua, C, C++, Java, TeX/LaTeX und Log-Dateien. Headerdateien (.h) gelten als C++, dessen Regeln auch für C passen. Die Sprache lässt sich unter „Format → Sprache“ oder in der Statusleiste wählen.
 
 ![Swift mit Syntaxhervorhebung, Zeilennummern und Lesezeichen](docs/screenshots/1-code.png)
 
