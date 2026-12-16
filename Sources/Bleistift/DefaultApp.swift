@@ -24,7 +24,7 @@ import UniformTypeIdentifiers
 /// Mail and other apps would end up in Bleistift. It is listed only while Bleistift still has
 /// it from an earlier version, so that it can be given back.
 enum TextFormat: String, CaseIterable, Identifiable {
-    case plainText, markdown, json, yaml, toml, xml, html, css, javascript, swift, python, php, shell, sql, lua, log, csv, diff
+    case plainText, markdown, json, yaml, toml, xml, html, css, javascript, swift, python, php, shell, sql, lua, tex, log, csv, diff
 
     var id: Self { self }
 
@@ -45,6 +45,7 @@ enum TextFormat: String, CaseIterable, Identifiable {
         case .shell: String(localized: "Shell-Skripte")
         case .sql: "SQL"
         case .lua: "Lua"
+        case .tex: "TeX / LaTeX"
         case .log: String(localized: "Log-Dateien")
         case .csv: "CSV / TSV"
         case .diff: "Diff / Patch"
@@ -68,6 +69,7 @@ enum TextFormat: String, CaseIterable, Identifiable {
         case .shell: ["public.shell-script", "public.zsh-script", "public.bash-script"]
         case .sql: ["org.iso.sql"]
         case .lua: ["org.lua.lua-source"]
+        case .tex: ["org.tug.tex"]
         case .log: ["com.apple.log"]
         case .csv: ["public.comma-separated-values-text", "public.tab-separated-values-text"]
         case .diff: ["public.patch-file"]

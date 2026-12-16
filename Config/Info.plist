@@ -35,6 +35,7 @@
 				<string>public.bash-script</string>
 				<string>org.iso.sql</string>
 				<string>org.lua.lua-source</string>
+				<string>org.tug.tex</string>
 				<string>com.apple.log</string>
 				<string>public.comma-separated-values-text</string>
 				<string>public.tab-separated-values-text</string>
@@ -167,6 +168,28 @@
 				<key>public.filename-extension</key>
 				<array>
 					<string>ini</string>
+				</array>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>org.tug.tex</string>
+			<key>UTTypeDescription</key>
+			<string>TeX document</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.plain-text</string>
+			</array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>tex</string>
+					<string>latex</string>
+					<string>ltx</string>
+					<string>sty</string>
+					<string>cls</string>
+					<string>dtx</string>
 				</array>
 			</dict>
 		</dict>
