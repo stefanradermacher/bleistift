@@ -1881,12 +1881,12 @@
         }
       }
     },
-    "Bleistift öffnet %lld von %lld Formaten; „Anpassen …“ zeigt, welche." : {
+    "Bleistift öffnet %lld von %lld Formaten; die Liste der Formate zeigt, welche." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bleistift opens %1$lld of %2$lld formats; “Customize…” shows which."
+            "value" : "Bleistift opens %1$lld of %2$lld formats; the list of formats shows which."
           }
         }
       }
@@ -5489,6 +5489,56 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hide Inspector"
+          }
+        }
+      }
+    },
+    "Unter dieser macOS-Version lässt sich die Standard-App nur im Finder festlegen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On this version of macOS, the default app can only be set in the Finder."
+          }
+        }
+      }
+    },
+    "Wähle eine Datei aus, öffne „Ablage → Informationen“, wähle unter „Öffnen mit“ Bleistift und klicke auf „Alle ändern …“. Das gilt jeweils für ein Format." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select a file, choose “File → Get Info”, choose Bleistift under “Open with”, and click “Change All…”. This applies to one format at a time."
+          }
+        }
+      }
+    },
+    "Die Standard-App konnte nicht geändert werden." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The default app could not be changed."
+          }
+        }
+      }
+    },
+    "Im Finder geht es auch:" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It also works in the Finder:"
+          }
+        }
+      }
+    },
+    "Anzeigen …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show…"
           }
         }
       }

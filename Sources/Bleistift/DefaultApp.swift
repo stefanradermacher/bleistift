@@ -157,7 +157,7 @@ enum DefaultAppOffer {
                 let current = NSWorkspace.shared.urlForApplication(toOpen: type)
                 if let current, isBleistift(current) { continue }
                 if let current { previous[type.identifier] = current.path }
-                try? await NSWorkspace.shared.setDefaultApplication(at: Bundle.main.bundleURL, toOpen: type)
+                await DefaultAppPermission.setDefault(Bundle.main.bundleURL, for: type)
                 guard let now = NSWorkspace.shared.urlForApplication(toOpen: type), isBleistift(now) else { break run }
             }
         }
@@ -175,7 +175,7 @@ enum DefaultAppOffer {
                 guard let current = NSWorkspace.shared.urlForApplication(toOpen: type), isBleistift(current),
                       let app = restoreApplication(for: type)
                 else { continue }
-                try? await NSWorkspace.shared.setDefaultApplication(at: app, toOpen: type)
+                await DefaultAppPermission.setDefault(app, for: type)
                 guard let now = NSWorkspace.shared.urlForApplication(toOpen: type), !isBleistift(now) else { break run }
                 previous[type.identifier] = nil
             }
@@ -235,7 +235,7 @@ enum DefaultAppOffer {
             defaults.set(true, forKey: Key.wasDefault)
             return false
         }
-        guard isInstalled, !defaults.bool(forKey: Key.wasDefault) else { return false }
+        guard isInstalled, DefaultAppPermission.isGranted(), !defaults.bool(forKey: Key.wasDefault) else { return false }
 
         let usageDays = defaults.integer(forKey: Key.usageDays)
         switch defaults.integer(forKey: Key.offerCount) {
@@ -280,6 +280,7 @@ struct DefaultAppBanner: View {
             Button("Als Standard festlegen") {
                 Task {
                     await DefaultAppOffer.makeDefault()
+                    DefaultAppPermission.explainIfRefused()
                     onClose()
                 }
             }
@@ -295,6 +296,7 @@ struct DefaultAppBanner: View {
 
 /// Settings rows showing the current default app for text, with buttons to change it.
 struct DefaultAppSettingsRows: View {
+    @AppStorage(DefaultAppPermission.refusedKey) private var refused = ""
     @State private var summary = Summary.current
     @State private var showsFormats = false
 
@@ -309,29 +311,35 @@ struct DefaultAppSettingsRows: View {
                         .lineLimit(1)
                         .fixedSize()
                         .help(summary.help)
-                    Button("Als Standard festlegen") {
-                        Task {
-                            await DefaultAppOffer.makeDefault()
-                            summary = .current
+                    if DefaultAppPermission.isGranted(refused: refused) {
+                        Button("Als Standard festlegen") {
+                            Task {
+                                await DefaultAppOffer.makeDefault()
+                                summary = .current
+                            }
                         }
+                        .disabled(!DefaultAppOffer.isInstalled)
+                        .help("macOS fragt für jedes Format einzeln nach; lehnst du einmal ab, fragt Bleistift nicht weiter")
                     }
-                    .disabled(!DefaultAppOffer.isInstalled)
-                    .help("macOS fragt für jedes Format einzeln nach; lehnst du einmal ab, fragt Bleistift nicht weiter")
                 }
             }
         }
         LabeledContent("Einzelne Formate:") {
             HStack {
-                Button("Zurücksetzen") {
-                    Task {
-                        await DefaultAppOffer.restore()
-                        summary = .current
+                if DefaultAppPermission.isGranted(refused: refused) {
+                    Button("Zurücksetzen") {
+                        Task {
+                            await DefaultAppOffer.restore()
+                            summary = .current
+                        }
                     }
+                    .disabled(!summary.hasBleistift)
+                    .help("Gibt die Formate wieder den Apps, die sie vorher hatten, sonst TextEdit")
+                    Button("Anpassen …") { showsFormats = true }
+                        .disabled(!DefaultAppOffer.isInstalled)
+                } else {
+                    Button("Anzeigen …") { showsFormats = true }
                 }
-                .disabled(!summary.hasBleistift)
-                .help("Gibt die Formate wieder den Apps, die sie vorher hatten, sonst TextEdit")
-                Button("Anpassen …") { showsFormats = true }
-                    .disabled(!DefaultAppOffer.isInstalled)
             }
         }
         .sheet(isPresented: $showsFormats, onDismiss: { summary = .current }) {
@@ -355,7 +363,7 @@ struct DefaultAppSettingsRows: View {
             if own > 0 || DefaultAppOffer.isDefaultForAny {
                 // In the row "Default app:" the name goes without saying; it keeps the row on one line.
                 return Summary(hasBleistift: true, text: String(localized: "\(own) von \(formats.count) Formaten"),
-                               help: String(localized: "Bleistift öffnet \(own) von \(formats.count) Formaten; „Anpassen …“ zeigt, welche."))
+                               help: String(localized: "Bleistift öffnet \(own) von \(formats.count) Formaten; die Liste der Formate zeigt, welche."))
             }
             let names = Set(formats.compactMap { $0.currentApplication.map(DefaultAppOffer.name(of:)) })
             return Summary(text: names.count == 1 ? names.first! : String(localized: "Verschiedene Apps"))
@@ -366,6 +374,7 @@ struct DefaultAppSettingsRows: View {
 /// Sheet listing each format with the app that opens it.
 struct DefaultAppFormatsView: View {
     @Environment(\.dismiss) private var dismiss
+    @AppStorage(DefaultAppPermission.refusedKey) private var refused = ""
     /// Changes when a default was set, so the rows read the system again.
     @State private var generation = 0
 
@@ -387,49 +396,59 @@ struct DefaultAppFormatsView: View {
                             } else {
                                 Text("Keine").foregroundStyle(.secondary)
                             }
-                            if format.isBleistiftDefault {
-                                let target = DefaultAppOffer.restoreApplication(for: format).map(DefaultAppOffer.name(of:)) ?? "TextEdit"
-                                Button(String(localized: "Zurück zu \(target)")) {
-                                    Task {
-                                        await DefaultAppOffer.restore([format])
-                                        generation += 1
+                            if DefaultAppPermission.isGranted(refused: refused) {
+                                if format.isBleistiftDefault {
+                                    let target = DefaultAppOffer.restoreApplication(for: format).map(DefaultAppOffer.name(of:)) ?? "TextEdit"
+                                    Button(String(localized: "Zurück zu \(target)")) {
+                                        Task {
+                                            await DefaultAppOffer.restore([format])
+                                            generation += 1
+                                        }
                                     }
-                                }
-                                .controlSize(.small)
-                                .gridColumnAlignment(.trailing)
-                            } else {
-                                Button("Bleistift verwenden") {
-                                    Task {
-                                        await DefaultAppOffer.makeDefault(for: [format])
-                                        generation += 1
+                                    .controlSize(.small)
+                                    .gridColumnAlignment(.trailing)
+                                } else {
+                                    Button("Bleistift verwenden") {
+                                        Task {
+                                            await DefaultAppOffer.makeDefault(for: [format])
+                                            generation += 1
+                                        }
                                     }
+                                    .controlSize(.small)
+                                    .gridColumnAlignment(.trailing)
                                 }
-                                .controlSize(.small)
-                                .gridColumnAlignment(.trailing)
                             }
                         }
                     }
                 }
             .id(generation)
-            Text("macOS fragt für jedes Format einzeln nach, bei allen Formaten also mehrmals hintereinander. Lehnst du einmal ab, fragt Bleistift nicht weiter. CSV gehört nicht zu „Alle Formate“, weil Tabellen meist in einer Tabellenkalkulation besser aufgehoben sind. HTML bietet Bleistift nicht an: macOS koppelt es an den Standard-Browser, Links würden sonst in Bleistift landen. Zurücksetzen gibt ein Format der App zurück, die es vorher hatte, sonst TextEdit.")
+            Group {
+                if DefaultAppPermission.isGranted(refused: refused) {
+                    Text("macOS fragt für jedes Format einzeln nach, bei allen Formaten also mehrmals hintereinander. Lehnst du einmal ab, fragt Bleistift nicht weiter. CSV gehört nicht zu „Alle Formate“, weil Tabellen meist in einer Tabellenkalkulation besser aufgehoben sind. HTML bietet Bleistift nicht an: macOS koppelt es an den Standard-Browser, Links würden sonst in Bleistift landen. Zurücksetzen gibt ein Format der App zurück, die es vorher hatte, sonst TextEdit.")
+                } else {
+                    Text(DefaultAppPermission.instructions)
+                }
+            }
                 .font(.callout)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             HStack {
-                Button("Alle Formate") {
-                    Task {
-                        await DefaultAppOffer.makeDefault()
-                        generation += 1
+                if DefaultAppPermission.isGranted(refused: refused) {
+                    Button("Alle Formate") {
+                        Task {
+                            await DefaultAppOffer.makeDefault()
+                            generation += 1
+                        }
                     }
-                }
-                .disabled(DefaultAppOffer.isDefaultForAll)
-                Button("Alle zurücksetzen") {
-                    Task {
-                        await DefaultAppOffer.restore()
-                        generation += 1
+                    .disabled(DefaultAppOffer.isDefaultForAll)
+                    Button("Alle zurücksetzen") {
+                        Task {
+                            await DefaultAppOffer.restore()
+                            generation += 1
+                        }
                     }
+                    .disabled(!DefaultAppOffer.isDefaultForAny)
                 }
-                .disabled(!DefaultAppOffer.isDefaultForAny)
                 Spacer()
                 Button("Fertig") { dismiss() }
                     .keyboardShortcut(.defaultAction)

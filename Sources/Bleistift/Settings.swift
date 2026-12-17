@@ -50,6 +50,7 @@ final class SettingsWindowController: NSWindowController {
 }
 
 private struct GeneralSettings: View {
+    @AppStorage(DefaultAppPermission.refusedKey) private var refused = ""
     @AppStorage(Preferences.startupAction) private var startupAction = StartupAction.restoreSession.rawValue
     @AppStorage(Preferences.opensDocumentsInTabs) private var opensInTabs = true
 
@@ -77,7 +78,13 @@ private struct GeneralSettings: View {
             Section {
                 DefaultAppSettingsRows()
             } footer: {
-                Text("Für Text und Code: reiner Text, Markdown, JSON, YAML, Quelltexte, Log-Dateien und mehr. Mit „Anpassen …“ lässt sich jedes Format einzeln festlegen, auch CSV.")
+                Group {
+                    if DefaultAppPermission.isGranted(refused: refused) {
+                        Text("Für Text und Code: reiner Text, Markdown, JSON, YAML, Quelltexte, Log-Dateien und mehr. Mit „Anpassen …“ lässt sich jedes Format einzeln festlegen, auch CSV.")
+                    } else {
+                        Text(DefaultAppPermission.instructions)
+                    }
+                }
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
