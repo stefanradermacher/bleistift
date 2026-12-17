@@ -26,6 +26,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let delegate = AppDelegate()
         app.delegate = delegate
         app.mainMenu = MainMenu.build()
+        LineAddress.install()
         withExtendedLifetime(delegate) { app.run() }
     }
 

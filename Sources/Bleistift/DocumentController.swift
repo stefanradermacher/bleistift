@@ -25,7 +25,10 @@ final class DocumentController: NSDocumentController {
     override func openDocument(withContentsOf url: URL, display displayDocument: Bool,
                                completionHandler: @escaping (NSDocument?, Bool, (any Error)?) -> Void) {
         if isLaunching { openedFilesDuringLaunch = true }
-        super.openDocument(withContentsOf: url, display: displayDocument, completionHandler: completionHandler)
+        super.openDocument(withContentsOf: url, display: displayDocument) { document, wasOpen, error in
+            completionHandler(document, wasOpen, error)
+            if displayDocument { LineAddress.showPendingLine(in: document) }
+        }
     }
 
     override func documentClass(forType typeName: String) -> AnyClass? {

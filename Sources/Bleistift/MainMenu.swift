@@ -150,6 +150,7 @@ enum MainMenu {
         menu.addItem(submenu(find))
         menu.addItem(item(String(localized: "Gehe zu Zeile …"), #selector(EditorViewController.showGoToLine(_:)), "l"))
         menu.addItem(item(String(localized: "Gehe zu Symbol …"), #selector(AppDelegate.showOutline(_:)), "o", [.command, .shift]))
+        menu.addItem(item(String(localized: "Im PDF zeigen"), #selector(EditorViewController.showInPDF(_:)), "j", [.command, .control]))
         let bookmarks = NSMenu(title: String(localized: "Lesezeichen"))
         bookmarks.addItem(item(String(localized: "Lesezeichen setzen"), #selector(EditorPane.toggleBookmark(_:)), "b"))
         bookmarks.addItem(item(String(localized: "Nächstes Lesezeichen"), #selector(EditorPane.nextBookmark(_:)), String(Character(UnicodeScalar(NSDownArrowFunctionKey)!)), [.command, .option]))

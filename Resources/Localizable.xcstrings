@@ -5542,6 +5542,306 @@
           }
         }
       }
+    },
+    "Im PDF zeigen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show in PDF"
+          }
+        }
+      }
+    },
+    "Zu „%@“ wurde kein PDF gefunden." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No PDF was found for “%@”."
+          }
+        }
+      }
+    },
+    "Übersetze das Dokument mit der Option „-synctex=1“. Liegt das PDF außerhalb des freigegebenen Ordners, wähle einen Ordner darüber." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Typeset the document with the option “-synctex=1”. If the PDF is outside the folder Bleistift has access to, choose a folder above it."
+          }
+        }
+      }
+    },
+    "Ordner wählen …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose Folder…"
+          }
+        }
+      }
+    },
+    "Um das PDF zu finden, braucht Bleistift einmal Zugriff auf den Ordner des Projekts. Wählst du einen Ordner darüber, gilt das für alle Projekte darin." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To find the PDF, Bleistift needs access to the folder of the project once. If you choose a folder above it, this covers all projects in it."
+          }
+        }
+      }
+    },
+    "Zugriff erlauben" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow Access"
+          }
+        }
+      }
+    },
+    "„%@“ liegt nicht in diesem Ordner." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” is not in this folder."
+          }
+        }
+      }
+    },
+    "Wähle den Ordner, in dem das PDF und seine Quelldateien liegen, oder einen darüber." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose the folder that holds the PDF and its source files, or one above it."
+          }
+        }
+      }
+    },
+    "Standard-App für PDF-Dokumente" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Default app for PDF documents"
+          }
+        }
+      }
+    },
+    "Anderer Betrachter" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other Viewer"
+          }
+        }
+      }
+    },
+    "Kein Programm auf diesem Mac öffnet die Adresse aus den Einstellungen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No app on this Mac opens the address from the settings."
+          }
+        }
+      }
+    },
+    "%@ ist auf diesem Mac nicht installiert." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ is not installed on this Mac."
+          }
+        }
+      }
+    },
+    "PDF zeigen in:" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show PDF in:"
+          }
+        }
+      }
+    },
+    "Adresse:" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Address:"
+          }
+        }
+      }
+    },
+    "Kein Programm auf diesem Mac öffnet diese Adresse." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No app on this Mac opens this address."
+          }
+        }
+      }
+    },
+    "Dieses Programm ist auf diesem Mac nicht installiert." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This app is not installed on this Mac."
+          }
+        }
+      }
+    },
+    "Vom Quelltext zum PDF" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From the Source to the PDF"
+          }
+        }
+      }
+    },
+    "„Bearbeiten → Im PDF zeigen“ (⌃⌘J) oder ein Klick mit ⇧⌘ in den Text zeigt die Zeile im PDF. Das Dokument muss dafür mit der Option „-synctex=1“ übersetzt sein." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Edit → Show in PDF” (⌃⌘J) or a ⇧⌘-click in the text shows the line in the PDF. The document has to be typeset with the option “-synctex=1” for this."
+          }
+        }
+      }
+    },
+    "„Bearbeiten → Im PDF zeigen“ (⌃⌘J) öffnet das PDF, springt aber nicht zur Zeile. Das können Leser und Skim." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Edit → Show in PDF” (⌃⌘J) opens the PDF but does not go to the line. Leser and Skim can do that."
+          }
+        }
+      }
+    },
+    "Die Adresse, mit der dein Betrachter ein PDF öffnet. Bleistift setzt für {datei} den Pfad der Datei ein und für {seite} die Seite." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The address your viewer opens a PDF with. Bleistift replaces {file} with the path of the file and {page} with the page."
+          }
+        }
+      }
+    },
+    "Befehl:" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Command:"
+          }
+        }
+      }
+    },
+    "Argumente:" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arguments:"
+          }
+        }
+      }
+    },
+    "Editor in Leser:" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Editor in Leser:"
+          }
+        }
+      }
+    },
+    "Vom PDF zum Quelltext" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From the PDF to the Source"
+          }
+        }
+      }
+    },
+    "Wähle in den Einstellungen von Skim unter „Sync“ einen eigenen Editor und trage Befehl und Argumente ein. Ein Klick mit ⇧⌘ ins PDF öffnet dann die Zeile in Bleistift." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In the settings of Skim, choose a custom editor under “Sync” and enter the command and the arguments. A ⇧⌘-click in the PDF then opens the line in Bleistift."
+          }
+        }
+      }
+    },
+    "Wähle in den Einstellungen von Leser unter „LaTeX“ Bleistift als Editor. Ein Klick mit ⇧⌘ ins PDF öffnet dann die Zeile in Bleistift." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In the settings of Leser, choose Bleistift as the editor under “LaTeX”. A ⇧⌘-click in the PDF then opens the line in Bleistift."
+          }
+        }
+      }
+    },
+    "Ordner mit Zugriff" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folders with Access"
+          }
+        }
+      }
+    },
+    "Noch keine Ordner" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No folders yet"
+          }
+        }
+      }
+    },
+    "Entfernen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove"
+          }
+        }
+      }
+    },
+    "viewer://open?file={datei}&page={seite}" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "viewer://open?file={file}&page={page}"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

@@ -17,6 +17,7 @@
 #
 #   bleistift notes.txt         opens a file, and creates it if it does not exist yet
 #   bleistift *.log             opens several files
+#   bleistift -l 24 notes.txt   opens a file at line 24
 #   git diff | bleistift        opens what comes from a pipe as a new text
 #   bleistift                   brings Bleistift to the front
 #   bleistift --uninstall       removes the command again
@@ -44,20 +45,24 @@ usage() {
 
 Aufruf:
   bleistift Datei …     öffnet die Dateien; fehlende legt der Befehl leer an
+  bleistift -l 24 Datei öffnet die Datei in Zeile 24
   Befehl | bleistift    öffnet die Ausgabe eines Befehls als neuen Text
   bleistift             holt Bleistift nach vorn
 
 Optionen:
+  -l, --line Zeile      zeigt diese Zeile der ersten Datei
   -h, --help            zeigt diese Hilfe
   -v, --version         zeigt die Version von Bleistift
   --uninstall           entfernt den Befehl wieder (fragt nach dem Passwort)" "Opens files in Bleistift.
 
 Usage:
   bleistift file …      opens the files; missing ones are created empty
+  bleistift -l 24 file  opens the file at line 24
   command | bleistift   opens the output of a command as a new text
   bleistift             brings Bleistift to the front
 
 Options:
+  -l, --line line       shows this line of the first file
   -h, --help            shows this help
   -v, --version         shows the version of Bleistift
   --uninstall           removes the command again (asks for the password)"
@@ -76,8 +81,14 @@ uninstall() {
     say "Erledigt." "Done."
 }
 
+line=
 while [ $# -gt 0 ]; do
     case "$1" in
+        -l|--line)
+            case "$2" in
+                ''|*[!0-9]*) say "bleistift: Nach $1 fehlt die Nummer der Zeile." "bleistift: $1 needs the number of the line." >&2; exit 2 ;;
+            esac
+            line=$2; shift ;;
         -h|--help) usage; exit 0 ;;
         -v|--version) printf 'bleistift %s\n' "$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist" 2>/dev/null)"; exit 0 ;;
         --uninstall) uninstall; exit 0 ;;
@@ -85,6 +96,7 @@ while [ $# -gt 0 ]; do
         -?*) say "bleistift: unbekannte Option $1" "bleistift: unknown option $1" >&2; usage >&2; exit 2 ;;
         *) break ;;
     esac
+    shift
 done
 
 
@@ -114,3 +126,14 @@ for file in "$@"; do
 done
 
 open -a "$app" -- "$@" || exit 1
+
+# The line goes after the file, in an address the app shows it by. An address alone would not
+# open the file: it gives the sandbox no access.
+if [ -n "$line" ]; then
+    case "$1" in
+        /*) path=$1 ;;
+        *) path=$PWD/$1 ;;
+    esac
+    encoded=$(printf %s "$path" | od -An -v -tx1 | tr -d ' \n' | sed 's/../%&/g')
+    open -a "$app" "bleistift://open?file=$encoded&line=$line" || exit 1
+fi

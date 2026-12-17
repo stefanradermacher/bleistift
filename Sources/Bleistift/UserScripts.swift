@@ -26,7 +26,8 @@ import AppKit
 ///
 /// Without them a script is a filter: the selection, or the document if nothing is selected,
 /// goes in and is replaced by what comes out. The path of the file, if it has one, is the first
-/// argument. The script runs outside the sandbox, as the user's own program.
+/// argument, and the line of the insertion point the second. The script runs
+/// outside the sandbox, as the user's own program.
 struct UserScript {
     enum Input: String {
         case selection, document, none
@@ -314,7 +315,8 @@ extension EditorViewController {
         let edited = Flag()
         let observer = NotificationCenter.default.addObserver(forName: NSTextStorage.didProcessEditingNotification,
                                                               object: document.textStorage, queue: nil) { _ in edited.isSet = true }
-        let arguments = [document.fileURL?.path].compactMap { $0 }
+        let line = document.lineIndex.lineNumber(at: selection.location)
+        let arguments = document.fileURL.map { [$0.path, String(line)] } ?? []
         script.run(input: input, arguments: arguments) { [weak self] result in
             NotificationCenter.default.removeObserver(observer)
             guard let self else { return }

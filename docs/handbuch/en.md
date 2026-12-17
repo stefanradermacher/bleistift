@@ -88,7 +88,7 @@ When you open a log file, a notice explains the mode, once each time Bleistift s
 
 ## Opening from the Terminal
 
-The command `bleistift` opens files from the Terminal: `bleistift notes.txt` opens a file and creates it if it does not exist yet, `bleistift *.log` opens several, and `git diff | bleistift` opens the output of a command as a new text. Without a file, `bleistift` brings the app to the front, and `bleistift --help` explains the rest.
+The command `bleistift` opens files from the Terminal: `bleistift notes.txt` opens a file and creates it if it does not exist yet, `bleistift *.log` opens several, and `git diff | bleistift` opens the output of a command as a new text. `bleistift --line 24 notes.txt` opens a file at line 24. Without a file, `bleistift` brings the app to the front, and `bleistift --help` explains the rest.
 
 To install the command, choose “Bleistift → Install Command Line Tool…”. Bleistift downloads an installer package from the Bleistift project on GitHub into your Downloads folder; checked by Apple, it opens without a warning. The macOS installer puts the command into `/usr/local/bin` and asks for your password to do so. “Customize” also offers the short command `b`; if a command `b` exists already, it stays as it is. At the end, macOS offers to move the package to the Trash.
 
@@ -245,6 +245,14 @@ Brackets and quotation marks close themselves: `(` brings its `)` right away, wi
 
 Blocks that are indented deeper than the line before them can be folded. ⌃⌘← folds the block around the insertion point, ⌃⌘→ unfolds it, and with ⇧ it applies to everything. Arrows appear in the line number ruler as soon as the mouse is over it. A folded line ends in ⋯; a click on it unfolds the block.
 
+## LaTeX: between source and PDF
+
+In a TeX document, “Edit → Show in PDF” (⌃⌘J) shows the line of the insertion point in the finished PDF, as does a ⇧⌘-click in the text. The document has to be typeset with the option “-synctex=1” for this; there is then a file ending in “synctex.gz” next to the PDF. Bleistift finds the matching PDF by itself, even from a chapter in a file of its own. The first time, Bleistift asks for access to the folder of the project. If you choose the folder that holds all your projects, it will not ask again.
+
+The program that shows the PDF is set under “Settings → LaTeX”. Leser highlights the line for a moment, and Skim goes to the place. Other programs can be reached through an address, or just open the PDF.
+
+A ⇧⌘-click in the PDF takes you back. In Leser, choose Bleistift as the editor under “LaTeX” in the settings; what to enter in Skim is under “Settings → LaTeX”, ready to copy.
+
 # Your own languages
 
 Every language is a small YAML file with regular expressions. “Format → Language → Edit Definition of This Language” opens a copy of the definition that comes with the app, which you can adjust. New languages go into the folder that “Show Folder with Custom Languages” opens. Saving puts a change into effect right away; if the file has an error, Bleistift names the line.
@@ -282,7 +290,7 @@ At the bottom right you can ignore whitespace and case. “Copy Differences” a
 
 You can write your own transformations as scripts in any language that runs on the Mac: shell, Perl, Python, Ruby, Swift, or whatever else is installed. They live in the scripts folder, which “Scripts → Open Scripts Folder” shows in the Finder, and appear in the Scripts menu and in the command palette. New scripts are there right away. Subfolders become submenus; a number before the name only sets the order: “01 Sort.sh” is called “Sort” in the menu. “Install Example Scripts…” puts three examples into the folder.
 
-A script gets text on its standard input and gives text back on its standard output. It has to be executable (in Terminal: chmod +x) and start with a line such as #!/bin/zsh. Without further details, it gets the selection, or the whole document if nothing is selected, and its result replaces exactly that. So two lines with sort already make a sort command of your own. It gets the path of the file as its first argument.
+A script gets text on its standard input and gives text back on its standard output. It has to be executable (in Terminal: chmod +x) and start with a line such as #!/bin/zsh. Without further details, it gets the selection, or the whole document if nothing is selected, and its result replaces exactly that. So two lines with sort already make a sort command of your own. It gets the path of the file as its first argument and the line of the insertion point as its second.
 
 ## Input and output
 
@@ -322,6 +330,7 @@ At the bottom of the window are line and column, the size of the selection, lang
 - Editing: tab width and indentation, closing brackets automatically, Page Up/Down, Home, and End, and the wrap column
 - Writing: typewriter mode, focus mode, and the width of the text column in distraction-free mode
 - Log Files: the patterns for log files, each with “Read Only”, and the notice on opening
+- LaTeX: the program that shows PDFs, and the folders Bleistift may access for this
 
 To have text files open in Bleistift with a double-click, “General → Default app → Make Default” makes it the default for plain text, Markdown, JSON, YAML, XML, CSS, JavaScript, Swift, Python, PHP, shell scripts, SQL, Lua, TeX/LaTeX, TOML, and INI, as well as diff and log files, which Console opens otherwise. macOS asks for each format separately. “Customize…” lists all formats with the app that opens them now and sets each one on its own, including CSV, which usually stays with a spreadsheet. Bleistift does not offer HTML files, since macOS ties them to the default browser: links from Mail and other apps would end up in Bleistift. If an earlier version took over HTML, it is still listed there and can be given back. “Reset” gives the formats back to the apps they had before. After a few days, Bleistift also asks once itself, in a bar below the title bar, at most twice. On macOS 15 and early versions of macOS 26, this only works in the Finder: select a file, choose “File → Get Info”, choose Bleistift under “Open with”, and click “Change All…”, once for each format. Settings then describe this way instead of offering the button.
 
@@ -335,6 +344,7 @@ All shortcuts are ordinary menu commands. They can be changed in System Settings
 | Find Next, Find Previous | ⌘G, ⇧⌘G |
 | Find in all open documents | ⇧⌘F |
 | Go to Line, Go to Symbol | ⌘L, ⇧⌘O |
+| Show in PDF (TeX) | ⌃⌘J, ⇧⌘-click |
 | Command palette | ⇧⌘P |
 | Repeat the last text command | ⌘R |
 | Duplicate line, delete line | ⌘D, ⌘⌫ |

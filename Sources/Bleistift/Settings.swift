@@ -26,6 +26,7 @@ final class SettingsWindowController: NSWindowController {
         tabs.addTabViewItem(Self.pane(EditingSettings(), title: String(localized: "SettingsEditing", defaultValue: "Bearbeiten"), symbol: "character.cursor.ibeam"))
         tabs.addTabViewItem(Self.pane(WritingSettings(), title: String(localized: "Schreiben"), symbol: "pencil.line"))
         tabs.addTabViewItem(Self.pane(LogSettings(), title: String(localized: "Log-Dateien"), symbol: "list.bullet.rectangle"))
+        tabs.addTabViewItem(Self.pane(LaTeXSettings(), title: "LaTeX", image: NSImage(resource: .teX)))
 
         let window = NSWindow(contentViewController: tabs)
         window.styleMask = [.titled, .closable]
@@ -38,13 +39,17 @@ final class SettingsWindowController: NSWindowController {
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
 
     private static func pane(_ view: some View, title: String, symbol: String) -> NSTabViewItem {
-        let controller = NSHostingController(rootView: view.frame(width: 460).fixedSize())
+        pane(view, title: title, image: NSImage(systemSymbolName: symbol, accessibilityDescription: title))
+    }
+
+    private static func pane(_ view: some View, title: String, image: NSImage?) -> NSTabViewItem {
+        let controller = NSHostingController(rootView: view.frame(width: 520).fixedSize())
         controller.sizingOptions = .preferredContentSize
         // The tab view controller shows the selected pane's title as the window title.
         controller.title = title
         let item = NSTabViewItem(viewController: controller)
         item.label = title
-        item.image = NSImage(systemSymbolName: symbol, accessibilityDescription: title)
+        item.image = image
         return item
     }
 }

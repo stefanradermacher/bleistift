@@ -99,7 +99,7 @@ In Log-Dateien sind Fehler und Ausnahmen rot, Warnungen orange, INFO blau, DEBUG
 
 ## Aus dem Terminal öffnen
 
-Mit dem Befehl `bleistift` öffnest du Dateien aus dem Terminal: `bleistift notizen.txt` öffnet eine Datei und legt sie an, wenn es sie noch nicht gibt, `bleistift *.log` öffnet mehrere, und `git diff | bleistift` öffnet die Ausgabe eines Befehls als neuen Text. Ohne Datei holt `bleistift` die App nach vorn, `bleistift --help` erklärt den Rest.
+Mit dem Befehl `bleistift` öffnest du Dateien aus dem Terminal: `bleistift notizen.txt` öffnet eine Datei und legt sie an, wenn es sie noch nicht gibt, `bleistift *.log` öffnet mehrere, und `git diff | bleistift` öffnet die Ausgabe eines Befehls als neuen Text. `bleistift --line 24 notizen.txt` öffnet eine Datei in Zeile 24. Ohne Datei holt `bleistift` die App nach vorn, `bleistift --help` erklärt den Rest.
 
 Installiert wird der Befehl mit „Bleistift → Befehlszeilen-Werkzeug installieren …“. Bleistift lädt dazu ein Installationspaket aus dem Bleistift-Projekt auf GitHub in den Download-Ordner; von Apple geprüft, öffnet es sich ohne Warnung. Das Installationsprogramm von macOS legt den Befehl nach `/usr/local/bin` und fragt dafür nach deinem Passwort. Unter „Anpassen“ wählst du zusätzlich den Kurzbefehl `b`; gibt es schon einen Befehl `b`, bleibt er unverändert. Am Ende bietet macOS an, das Paket in den Papierkorb zu legen.
 
@@ -256,6 +256,14 @@ Klammern und Anführungszeichen schließen sich von selbst: Auf `(` folgt gleich
 
 Blöcke, die tiefer eingerückt sind als die Zeile davor, lassen sich falten. ⌃⌘← faltet den Block um die Einfügemarke, ⌃⌘→ entfaltet ihn, mit ⇧ dazu gilt es für alles. Im Zeilenlineal erscheinen Pfeile, sobald die Maus darüber ist. Hinter einer gefalteten Zeile steht ⋯, ein Klick darauf entfaltet sie.
 
+## LaTeX: zwischen Quelltext und PDF
+
+In einem TeX-Dokument zeigt „Bearbeiten → Im PDF zeigen“ (⌃⌘J) die Zeile der Einfügemarke im fertigen PDF, ebenso ein Klick mit ⇧⌘ in den Text. Das Dokument muss dafür mit der Option „-synctex=1“ übersetzt sein; neben dem PDF liegt dann eine Datei mit der Endung „synctex.gz“. Das passende PDF findet Bleistift selbst, auch von einem Kapitel in einer eigenen Datei aus. Beim ersten Mal bittet Bleistift um Zugriff auf den Ordner des Projekts. Wählst du gleich den Ordner, in dem alle deine Projekte liegen, kommt die Frage nicht wieder.
+
+Welches Programm das PDF zeigt, legst du unter „Einstellungen → LaTeX“ fest. Leser hebt die Zeile kurz hervor, Skim springt an die Stelle. Andere Programme lassen sich über eine Adresse ansprechen oder öffnen nur das PDF.
+
+Zurück geht es mit einem Klick mit ⇧⌘ ins PDF. In Leser wählst du dafür in den Einstellungen unter „LaTeX“ Bleistift als Editor; was in Skim einzutragen ist, steht zum Kopieren unter „Einstellungen → LaTeX“.
+
 # Eigene Sprachen
 
 Jede Sprache ist eine kleine YAML-Datei mit regulären Ausdrücken. „Format → Sprache → Definition dieser Sprache bearbeiten“ öffnet eine Kopie der mitgelieferten Definition, die du anpassen kannst. Neue Sprachen legst du in den Ordner, den „Ordner mit eigenen Sprachen zeigen“ öffnet. Beim Sichern wird eine Änderung sofort wirksam; enthält die Datei einen Fehler, nennt Bleistift die Zeile.
@@ -293,7 +301,7 @@ Unten rechts lassen sich Leerraum und Groß-/Kleinschreibung ignorieren. „Unte
 
 Eigene Umformungen lassen sich als Skripte in jeder Sprache schreiben, die auf dem Mac läuft: Shell, Perl, Python, Ruby, Swift oder was sonst installiert ist. Sie liegen im Skriptordner, den „Skripte → Skriptordner öffnen“ im Finder zeigt, und erscheinen im Menü „Skripte“ und in der Befehlspalette. Neue Skripte sind sofort da. Unterordner werden zu Untermenüs, eine Nummer vor dem Namen bestimmt nur die Reihenfolge: „01 Sortieren.sh“ heißt im Menü „Sortieren“. „Beispielskripte installieren …“ legt drei Beispiele in den Ordner.
 
-Ein Skript bekommt Text über die Standardeingabe und gibt Text über die Standardausgabe zurück. Es muss ausführbar sein (im Terminal: chmod +x) und mit einer Zeile wie #!/bin/zsh beginnen. Ohne weitere Angaben bekommt es die Auswahl, ohne Auswahl das ganze Dokument, und sein Ergebnis ersetzt genau das. Ein Zweizeiler mit sort ist so schon ein eigener Sortierbefehl. Den Pfad der Datei bekommt es als erstes Argument.
+Ein Skript bekommt Text über die Standardeingabe und gibt Text über die Standardausgabe zurück. Es muss ausführbar sein (im Terminal: chmod +x) und mit einer Zeile wie #!/bin/zsh beginnen. Ohne weitere Angaben bekommt es die Auswahl, ohne Auswahl das ganze Dokument, und sein Ergebnis ersetzt genau das. Ein Zweizeiler mit sort ist so schon ein eigener Sortierbefehl. Den Pfad der Datei bekommt es als erstes Argument, die Zeile der Einfügemarke als zweites.
 
 ## Eingabe und Ausgabe
 
@@ -333,6 +341,7 @@ Unten im Fenster stehen Zeile und Spalte, die Größe der Auswahl, Sprache, Einr
 - Bearbeiten: Tabbreite und Einrückung, Klammern automatisch schließen, Bild ↑/↓, Pos1 und Ende, Umbruchspalte
 - Schreiben: Schreibmaschinen-Modus, Fokus-Modus und die Breite der Textspalte im ablenkungsfreien Modus
 - Log-Dateien: die Muster für Log-Dateien, je mit „Nur lesen“, und der Hinweis beim Öffnen
+- LaTeX: das Programm, das PDFs zeigt, und die Ordner, auf die Bleistift dafür zugreifen darf
 
 Soll Bleistift Textdateien per Doppelklick öffnen, legt „Allgemein → Standard-App → Als Standard festlegen“ sie dafür fest: für reinen Text, Markdown, JSON, YAML, XML, CSS, JavaScript, Swift, Python, PHP, Shell-Skripte, SQL, Lua, TeX/LaTeX, TOML und INI, Diff sowie Log-Dateien, die sonst die Konsole öffnet. macOS fragt dabei für jedes Format einzeln nach. „Anpassen …“ zeigt alle Formate mit der App, die sie gerade öffnet, und legt jedes einzeln fest, auch CSV, das sonst meist in der Tabellenkalkulation bleibt. HTML-Dateien bietet Bleistift nicht an, weil macOS sie an den Standard-Browser koppelt: Links aus Mail und anderen Apps kämen sonst bei Bleistift an. Hat eine frühere Version HTML übernommen, steht es dort noch und lässt sich zurückgeben. „Zurücksetzen“ gibt die Formate der App zurück, die sie vorher hatten. Nach einigen Tagen fragt Bleistift auch selbst einmal in einem Balken unter der Titelleiste nach, höchstens zweimal. Unter macOS 15 und frühen Versionen von macOS 26 geht das nur im Finder: eine Datei auswählen, „Ablage → Informationen“, unter „Öffnen mit“ Bleistift wählen und „Alle ändern …“ klicken, für jedes Format einmal. Die Einstellungen nennen dann diesen Weg statt des Knopfs.
 
@@ -346,6 +355,7 @@ Alle Kürzel sind normale Menübefehle. In den Systemeinstellungen unter „Tast
 | Weitersuchen, Rückwärts suchen | ⌘G, ⇧⌘G |
 | In allen offenen Dokumenten suchen | ⇧⌘F |
 | Gehe zu Zeile, Gehe zu Symbol | ⌘L, ⇧⌘O |
+| Im PDF zeigen (TeX) | ⌃⌘J, Klick mit ⇧⌘ |
 | Befehlspalette | ⇧⌘P |
 | Letzten Textbefehl erneut ausführen | ⌘R |
 | Zeile duplizieren, löschen | ⌘D, ⌘⌫ |

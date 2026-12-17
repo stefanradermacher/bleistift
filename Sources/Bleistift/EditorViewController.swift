@@ -1096,6 +1096,8 @@ final class EditorViewController: NSViewController, NSMenuItemValidation, NSSpli
             return showsPreview || document.language?.id == "markdown"
         case #selector(toggleDistractionFree(_:)):
             item.state = isDistractionFree ? .on : .off
+        case #selector(showInPDF(_:)):
+            return canShowInPDF
         case #selector(closeSplit(_:)), #selector(focusOtherPane(_:)):
             return isSplit
         default:

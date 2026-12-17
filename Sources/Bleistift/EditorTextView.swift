@@ -353,6 +353,13 @@ final class EditorTextView: NSTextView {
         let modifiers = event.modifierFlags.intersection([.command, .option, .shift, .control])
         if modifiers == .command { return addCursor(with: event) }
         if modifiers == .option { return selectBlock(with: event) }
+        // As in a PDF in Leser or Skim, where the same click goes the other way.
+        if modifiers == [.command, .shift], language()?.id == "latex" {
+            window?.makeFirstResponder(self)
+            setSelectedRange(NSRange(location: characterIndexForInsertion(at: point), length: 0))
+            NSApp.sendAction(#selector(EditorViewController.showInPDF(_:)), to: nil, from: self)
+            return
+        }
         super.mouseDown(with: event)
     }
 
