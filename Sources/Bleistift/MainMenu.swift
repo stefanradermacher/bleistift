@@ -184,7 +184,7 @@ enum MainMenu {
         menu.addItem(item(String(localized: "Dokumentliste"), #selector(AppDelegate.toggleDocumentList(_:)), "s", [.command, .control]))
         menu.addItem(item(String(localized: "Inspektor"), #selector(AppDelegate.toggleInspector(_:)), "0", [.command, .option]))
         let markdown = NSMenu(title: String(localized: "Markdown-Vorschau"))
-        markdown.addItem(item(MarkdownView.text.title, #selector(EditorViewController.showMarkdownText(_:))))
+        markdown.addItem(item(MarkdownView.text.title, #selector(EditorViewController.showMarkdownText(_:)), "p", [.command, .control, .option]))
         markdown.addItem(item(MarkdownView.both.title, #selector(EditorViewController.togglePreviewBeside(_:)), "p", [.command, .option]))
         markdown.addItem(item(MarkdownView.preview.title, #selector(EditorViewController.togglePreviewOnly(_:)), "p", [.command, .control]))
         menu.addItem(submenu(markdown))

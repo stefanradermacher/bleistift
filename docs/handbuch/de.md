@@ -232,7 +232,7 @@ Ein ↩ in einem Listenpunkt beginnt den nächsten, mit derselben Einrückung, b
 
 ## Markdown-Vorschau
 
-Eine Markdown-Datei hat drei Ansichten: „Nur Text“, „Text und Vorschau“ (⌥⌘P) und „Nur Vorschau“ (⌃⌘P). Du wechselst sie unter „Darstellung → Markdown-Vorschau“ oder mit dem Umschalter rechts in der Statusleiste; dasselbe Kürzel ein zweites Mal führt zurück zum Text. Die Stelle im Dokument bleibt dabei erhalten.
+Eine Markdown-Datei hat drei Ansichten: „Nur Text“ (⌃⌥⌘P), „Text und Vorschau“ (⌥⌘P) und „Nur Vorschau“ (⌃⌘P). Du wechselst sie unter „Darstellung → Markdown-Vorschau“ oder mit dem Umschalter rechts in der Statusleiste; ⌥⌘P und ⌃⌘P führen ein zweites Mal gedrückt zurück zum Text. Die Stelle im Dokument bleibt dabei erhalten.
 
 Die Vorschau zeigt, wie der Text gesetzt aussieht: Überschriften, Hervorhebungen, Listen und Aufgabenlisten, Zitate, Codeblöcke, Tabellen und Links. Neben dem Text folgt sie dem Tippen nach einem kurzen Augenblick und scrollt mit. Links öffnen sich im Browser. Die Vorschau lädt nichts aus dem Internet; Bilder neben der Datei zeigt sie nur, wenn Bleistift sie lesen darf, sonst steht an ihrer Stelle ihre Beschreibung.
 
@@ -379,7 +379,7 @@ Alle Kürzel sind normale Menübefehle. In den Systemeinstellungen unter „Tast
 | Zur anderen Hälfte, Teilung aufheben | ⌥⌘J, ⌃⇧⌘W |
 | Dokumentliste, Inspektor | ⌃⌘S, ⌥⌘0 |
 | Nächster, voriger Unterschied im Vergleich | ⌃⌘↓, ⌃⌘↑ |
-| Markdown-Vorschau neben dem Text, allein | ⌥⌘P, ⌃⌘P |
+| Markdown: nur Text, Text und Vorschau, nur Vorschau | ⌃⌥⌘P, ⌥⌘P, ⌃⌘P |
 | Ablenkungsfreier Modus | ⌃⇧⌘F |
 | Markdown fett, kursiv, Code, Link | ⌃⌘B, ⌃⌘I, ⌃⌘C, ⌃⌘K |
 | Nächstes, voriges Dokument | ⌥⌘→, ⌥⌘← |

@@ -221,7 +221,7 @@ In Markdown files, Bleistift shows the markup right in the text: headings are la
 
 ## Markdown preview
 
-A Markdown file has three views: “Text Only”, “Text and Preview” (⌥⌘P), and “Preview Only” (⌃⌘P). You switch between them in “View → Markdown Preview” or with the switcher on the right of the status bar; the same shortcut a second time leads back to the text. Your place in the document is kept.
+A Markdown file has three views: “Text Only” (⌃⌥⌘P), “Text and Preview” (⌥⌘P), and “Preview Only” (⌃⌘P). You switch between them in “View → Markdown Preview” or with the switcher on the right of the status bar; pressing ⌥⌘P or ⌃⌘P a second time leads back to the text. Your place in the document is kept.
 
 The preview shows how the text looks when set: headings, emphasis, lists and task lists, quotes, code blocks, tables, and links. Beside the text, it follows your typing after a short moment and scrolls along. Links open in the browser. The preview loads nothing from the internet; it shows images next to the file only if Bleistift may read them, otherwise their description stands in their place.
 
@@ -368,7 +368,7 @@ All shortcuts are ordinary menu commands. They can be changed in System Settings
 | Go to other half, close split | ⌥⌘J, ⌃⇧⌘W |
 | Document list, inspector | ⌃⌘S, ⌥⌘0 |
 | Next, previous difference in a comparison | ⌃⌘↓, ⌃⌘↑ |
-| Markdown preview beside the text, alone | ⌥⌘P, ⌃⌘P |
+| Markdown: text only, text and preview, preview only | ⌃⌥⌘P, ⌥⌘P, ⌃⌘P |
 | Distraction-free mode | ⌃⇧⌘F |
 | Markdown bold, italic, code, link | ⌃⌘B, ⌃⌘I, ⌃⌘C, ⌃⌘K |
 | Next, previous document | ⌥⌘→, ⌥⌘← |

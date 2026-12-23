@@ -36,7 +36,7 @@ enum MarkdownView: String, CaseIterable {
 
     var toolTip: String {
         switch self {
-        case .text: title
+        case .text: title + " (⌃⌥⌘P)"
         case .both: title + " (⌥⌘P)"
         case .preview: title + " (⌃⌘P)"
         }
@@ -97,6 +97,7 @@ extension EditorViewController {
 
     // MARK: - Choosing
 
+    /// ⌃⌥⌘P: only the text, from either of the others.
     @objc func showMarkdownText(_ sender: Any?) { chooseMarkdownView(.text) }
 
     /// ⌥⌘P: the preview beside the text; a second time, only the text again.
