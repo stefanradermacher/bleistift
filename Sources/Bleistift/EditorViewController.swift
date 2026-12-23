@@ -25,19 +25,17 @@ final class EditorViewController: NSViewController, NSMenuItemValidation, NSSpli
     private(set) var panes: [EditorPane] = []
     /// The pane the find bar and the status bar work with.
     private(set) var activePane: EditorPane!
-    private let splitView = NSSplitView()
+    let splitView = NSSplitView()
     /// The panes on the left, the Markdown preview on the right while it is shown.
-    private let contentSplit = NSSplitView()
-    private var preview: MarkdownPreview?
-    private var previewHeadings: [Int] = []
-    private var previewUpdate: DispatchWorkItem?
-    private var previewObserver: NSObjectProtocol?
+    let contentSplit = ContentSplitView()
+    /// The view of a Markdown file and what belongs to it (MarkdownView.swift).
+    var markdown = MarkdownViewState()
     private(set) var statusBar: StatusBar!
     private(set) var search: SearchController!
     private var textAtTop: NSLayoutConstraint!
     private let allDocumentsView = AllDocumentsSearchView()
     private let documentList = DocumentListView()
-    private let inspector = InspectorView()
+    let inspector = InspectorView()
     private var editorToRight: NSLayoutConstraint!
     private var editorBesideInspector: NSLayoutConstraint!
     private var inspectorWidth: NSLayoutConstraint!
@@ -84,6 +82,7 @@ final class EditorViewController: NSViewController, NSMenuItemValidation, NSSpli
         activePane = first
 
         statusBar = StatusBar(document: document)
+        statusBar.onMarkdownViewChosen = { [weak self] in self?.chooseMarkdownView($0) }
         search = SearchController(textView: first.textView, layoutManager: first.layoutManager, document: document)
 
         let container = NSView()   // the editor: find bar, text, status bar
@@ -222,6 +221,7 @@ final class EditorViewController: NSViewController, NSMenuItemValidation, NSSpli
             center.addObserver(forName: TextDocument.languageDidChange, object: document, queue: .main) { [weak self] _ in
                 self?.markdownStyler.restyleAll()
                 self?.statusBar.updateFormat()
+                self?.markdownLanguageDidChange()
             },
             center.addObserver(forName: TextDocument.indentationDidChange, object: document, queue: .main) { [weak self] _ in
                 self?.applyFont()
@@ -232,11 +232,11 @@ final class EditorViewController: NSViewController, NSMenuItemValidation, NSSpli
 
     override func viewDidAppear() {
         super.viewDidAppear()
-        view.window?.makeFirstResponder(textView)
-        if let state = pendingViewState {
-            pendingViewState = nil
-            apply(state)
-        }
+        let state = pendingViewState
+        pendingViewState = nil
+        if let state { apply(state) }
+        openMarkdownView(state)
+        focusContent()
         // A log opens at its end, wherever it was left; after the first layout of the panes.
         if document.isLogFile {
             DispatchQueue.main.async { [weak self] in
@@ -372,6 +372,50 @@ final class EditorViewController: NSViewController, NSMenuItemValidation, NSSpli
                 showFindBar(nil)
                 search.bar.searchField.stringValue = argument
                 search.findBarQueryDidChange(search.bar)
+            case "mdview":
+                // mdview:text|both|preview — as chosen in the status bar
+                if let view = MarkdownView(rawValue: argument) { chooseMarkdownView(view) }
+            case "mdstate":
+                NSLog("DEBUGSCRIPT mdstate %@ view=%@ previewLine=%.2f textTop=%d hits=%@ outline=%@ focus=%@ undo=%d", argument, markdown.view.rawValue,
+                      markdown.line, document.lineIndex.lineNumber(at: viewState.topOffset), search.bar.searchField.status.stringValue,
+                      currentOutlineIndex.index.map { String(currentOutlineIndex.items[$0].name) } ?? "-",
+                      String(describing: view.window?.firstResponder.map { type(of: $0) }), view.window?.undoManager?.canUndo == true ? 1 : 0)
+            case "mdscroll":
+                // mdscroll:0.5 — the preview, as with the scroller
+                markdown.preview?.debugScroll(to: Double(argument) ?? 0)
+            case "reveal":
+                // reveal:3 — the entry of the outline, as clicked in the inspector
+                let items = currentOutlineIndex.items
+                if let index = Int(argument), items.indices.contains(index) { reveal(items[index]) }
+            case "goto":
+                search.goTo(argument)
+            case "menu":
+                // menu — what the menus offer at this moment
+                func list(_ menu: NSMenu) -> [String] {
+                    menu.update()
+                    return menu.items.flatMap { item -> [String] in
+                        if let submenu = item.submenu { return list(submenu) }
+                        return item.isEnabled && !item.isSeparatorItem ? [(item.state == .on ? "✓" : "") + item.title] : []
+                    }
+                }
+                NSLog("DEBUGSCRIPT menu %@", NSApp.mainMenu?.items.compactMap(\.submenu)
+                    .filter { argument.split(separator: ",").map(String.init).contains($0.title) }.flatMap(list).joined(separator: " | ") ?? "")
+            case "chain":
+                // chain:undo: — an action up the responder chain, also when the app is not in front
+                let handled = view.window?.firstResponder?.tryToPerform(NSSelectorFromString(argument), with: nil) == true
+                NSLog("DEBUGSCRIPT chain %@ handled=%d start=%@", argument, handled ? 1 : 0, String(textView.string.prefix(5)))
+            case "settings":
+                // settings:1 — the settings with that tab
+                (NSApp.delegate as? AppDelegate)?.showSettings(nil)
+                for window in NSApp.windows {
+                    (window.contentViewController as? NSTabViewController)?.selectedTabViewItemIndex = Int(argument) ?? 0
+                }
+            case "language":
+                let item = NSMenuItem()
+                item.representedObject = argument
+                document.chooseLanguage(item)
+            case "next":
+                search.findNext(backwards: argument == "back")
             case "bookmark":
                 document.toggleBookmark(atLine: Int(argument) ?? 1)
             case "bookmarks":
@@ -594,7 +638,7 @@ final class EditorViewController: NSViewController, NSMenuItemValidation, NSSpli
         let pane = EditorPane(document: document)
         pane.onFocus = { [weak self] pane in self?.activate(pane) }
         pane.onScroll = { [weak self] pane in
-            if pane === self?.activePane { self?.syncPreviewScroll() }
+            if pane === self?.activePane { self?.syncPreviewToText() }
         }
         pane.onSelectionChange = { [weak self] pane in
             if pane === self?.activePane {
@@ -625,17 +669,21 @@ final class EditorViewController: NSViewController, NSMenuItemValidation, NSSpli
         search.retarget(textView: pane.textView, layoutManager: pane.layoutManager)
         attachMarks(to: pane)
         updatePosition()
-        syncPreviewScroll()
+        syncPreviewToText()
     }
 
     /// The marks of the matches stand at the right edge of the pane being searched.
     private func attachMarks(to pane: EditorPane) {
+        attachMarks(to: pane.scrollView)
+    }
+
+    func attachMarks(to searched: NSView) {
         NSLayoutConstraint.deactivate(marksConstraints)
         let marks = search.marksView
         marksConstraints = [
-            marks.topAnchor.constraint(equalTo: pane.scrollView.topAnchor, constant: 2),
-            marks.bottomAnchor.constraint(equalTo: pane.scrollView.bottomAnchor, constant: -2),
-            marks.trailingAnchor.constraint(equalTo: pane.scrollView.trailingAnchor, constant: -1),
+            marks.topAnchor.constraint(equalTo: searched.topAnchor, constant: 2),
+            marks.bottomAnchor.constraint(equalTo: searched.bottomAnchor, constant: -2),
+            marks.trailingAnchor.constraint(equalTo: searched.trailingAnchor, constant: -1),
         ]
         NSLayoutConstraint.activate(marksConstraints)
     }
@@ -782,85 +830,6 @@ final class EditorViewController: NSViewController, NSMenuItemValidation, NSSpli
         }
     }
 
-    // MARK: - Markdown preview
-
-    var showsPreview: Bool { preview != nil }
-
-    /// ⌥⌘P: the Markdown preview beside the text, or away again.
-    @objc func togglePreview(_ sender: Any?) {
-        showsPreview ? hidePreview() : showPreview()
-        SessionStore.shared.setNeedsSave()
-    }
-
-    private func showPreview(fraction: Double = 0.5) {
-        guard preview == nil else { return }
-        let preview = MarkdownPreview(baseURL: document.fileURL?.deletingLastPathComponent())
-        self.preview = preview
-        contentSplit.addArrangedSubview(preview)
-        contentSplit.layoutSubtreeIfNeeded()
-        contentSplit.setPosition((contentSplit.bounds.width - contentSplit.dividerThickness) * CGFloat(fraction.clamped(to: 0.2...0.8)), ofDividerAt: 0)
-        renderPreview()
-        // The preview follows the text a moment after each change.
-        previewObserver = NotificationCenter.default.addObserver(
-            forName: NSTextStorage.didProcessEditingNotification, object: document.textStorage, queue: .main
-        ) { [weak self] _ in
-            guard let self, document.textStorage.editedMask.contains(.editedCharacters) else { return }
-            previewUpdate?.cancel()
-            let work = DispatchWorkItem { [weak self] in self?.renderPreview() }
-            previewUpdate = work
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.25, execute: work)
-        }
-    }
-
-    private func hidePreview() {
-        previewUpdate?.cancel()
-        if let previewObserver { NotificationCenter.default.removeObserver(previewObserver) }
-        previewObserver = nil
-        preview?.removeFromSuperview()
-        preview = nil
-        view.window?.makeFirstResponder(textView)
-    }
-
-    private func renderPreview() {
-        guard let preview else { return }
-        let text = document.textStorage.string
-        previewHeadings = MarkdownRenderer.headingLines(in: text)
-        let folder = document.fileURL?.deletingLastPathComponent()
-        preview.show(html: MarkdownRenderer.html(from: text) { url in Self.imageSource(url, relativeTo: folder) })
-        syncPreviewScroll()
-    }
-
-    /// The preview shows the place of the text at the top of the active pane, measured between
-    /// the headings around it.
-    private func syncPreviewScroll() {
-        guard let preview else { return }
-        let lineIndex = document.lineIndex
-        let line = lineIndex.lineNumber(at: activePane.topOffset)
-        let index = previewHeadings.lastIndex { $0 <= line }.map { $0 + 1 } ?? 0
-        let start = index == 0 ? 1 : previewHeadings[index - 1]
-        let end = index < previewHeadings.count ? previewHeadings[index] : lineIndex.lineCount + 1
-        let fraction = end > start ? Double(line - start) / Double(end - start) : 0
-        preview.scroll(betweenHeading: index, fraction: fraction)
-    }
-
-    /// An image of the document as a data URL, if the app may read it. In the sandbox that is
-    /// usually not the case for files next to the document; images from the web are never loaded.
-    private static func imageSource(_ url: URL, relativeTo folder: URL?) -> String? {
-        if url.scheme == "data" { return url.absoluteString }
-        guard url.scheme == nil || url.isFileURL, let folder else { return nil }
-        let file = url.isFileURL ? url : URL(fileURLWithPath: url.relativeString.removingPercentEncoding ?? url.relativeString, relativeTo: folder)
-        guard let data = try? Data(contentsOf: file), data.count < 20_000_000 else { return nil }
-        let types = ["png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg", "gif": "image/gif",
-                     "svg": "image/svg+xml", "webp": "image/webp", "heic": "image/heic"]
-        guard let type = types[file.pathExtension.lowercased()] else { return nil }
-        return "data:\(type);base64,\(data.base64EncodedString())"
-    }
-
-    private var previewFraction: Double {
-        guard let first = contentSplit.arrangedSubviews.first, contentSplit.bounds.width > 0 else { return 0.5 }
-        return Double(first.frame.width / (contentSplit.bounds.width - contentSplit.dividerThickness))
-    }
-
     // MARK: - Distraction-free mode
 
     /// Full screen without status bar, sidebars and line numbers, the text in a narrow column.
@@ -893,7 +862,7 @@ final class EditorViewController: NSViewController, NSMenuItemValidation, NSSpli
         fullScreenObserver = NotificationCenter.default.addObserver(forName: NSWindow.didExitFullScreenNotification, object: window, queue: .main) { [weak self] _ in
             self?.leaveDistractionFree(endFullScreen: false)
         }
-        view.window?.makeFirstResponder(textView)
+        focusContent()
     }
 
     private func leaveDistractionFree(endFullScreen: Bool) {
@@ -926,12 +895,15 @@ final class EditorViewController: NSViewController, NSMenuItemValidation, NSSpli
         if let pendingViewState { return pendingViewState }
         let first = panes[0].state
         var state = ViewState(
-            selectionLocation: first.selectionLocation, selectionLength: first.selectionLength, topOffset: first.topOffset,
+            selectionLocation: first.selectionLocation, selectionLength: first.selectionLength,
+            topOffset: markdown.top(ofPane: 0, in: document) ?? first.topOffset,
             wrapsLines: first.wrapsLines, showsLineNumbers: first.showsLineNumbers, showsInvisibles: first.showsInvisibles,
             zoom: Double(zoom), bookmarks: document.bookmarkedLines, folds: document.foldedHeads)
-        if showsPreview { state.preview = previewFraction }
+        record(into: &state)
         if isSplit {
-            state.split = SplitState(sideBySide: splitView.isVertical, second: panes[1].state, fraction: splitFraction)
+            var second = panes[1].state
+            if let top = markdown.top(ofPane: 1, in: document) { second.topOffset = top }
+            state.split = SplitState(sideBySide: splitView.isVertical, second: second, fraction: splitFraction)
         }
         return state
     }
@@ -946,7 +918,6 @@ final class EditorViewController: NSViewController, NSMenuItemValidation, NSSpli
         if let splitState = state.split {
             split(sideBySide: splitState.sideBySide, state: splitState.second, fraction: splitState.fraction)
         }
-        if let fraction = state.preview { showPreview(fraction: fraction) }
     }
 
     // MARK: - Font
@@ -956,7 +927,7 @@ final class EditorViewController: NSViewController, NSMenuItemValidation, NSSpli
     private lazy var markdownStyler = MarkdownStyler(document: document)
     private var lastLineHeight = Preferences.lineHeightValue
 
-    private var currentFont: NSFont {
+    var currentFont: NSFont {
         let base = Preferences.font
         return NSFont(descriptor: base.fontDescriptor, size: (base.pointSize + zoom).clamped(to: 6...96)) ?? base
     }
@@ -987,7 +958,9 @@ final class EditorViewController: NSViewController, NSMenuItemValidation, NSSpli
         let tops = panes.map { ($0, $0.topOffset) }
         zoom = (base + value).clamped(to: 6...96) - base
         applyFont()
-        guard view.window != nil else { return }
+        updatePreviewZoom()
+        // Behind the preview alone, the text keeps the place it returns to.
+        guard view.window != nil, markdown.view != .preview else { return }
         for (pane, top) in tops {
             pane.textView.layoutSubtreeIfNeeded()
             pane.scroll(toOffset: top)
@@ -1075,11 +1048,12 @@ final class EditorViewController: NSViewController, NSMenuItemValidation, NSSpli
         editorBesideList.isActive = false
         (active ? editorBesideSidebar : showsList ? editorBesideList : editorAtLeft).isActive = true
         if !active, view.window?.firstResponder is NSTextView, !panes.contains(where: { view.window?.firstResponder === $0.textView }) {
-            view.window?.makeFirstResponder(textView)
+            focusContent()
         }
     }
 
     func validateMenuItem(_ item: NSMenuItem) -> Bool {
+        if markdown.view == .preview, let action = item.action, Self.textActions.contains(action) { return false }
         switch item.action {
         case #selector(resetZoom(_:)):
             return zoom != 0
@@ -1091,9 +1065,15 @@ final class EditorViewController: NSViewController, NSMenuItemValidation, NSSpli
             return document.fileURL != nil
         case #selector(compareWithClipboard(_:)):
             return NSPasteboard.general.string(forType: .string) != nil
-        case #selector(togglePreview(_:)):
-            item.state = showsPreview ? .on : .off
-            return showsPreview || document.language?.id == "markdown"
+        case #selector(showMarkdownText(_:)):
+            item.state = isMarkdown && markdown.view == .text ? .on : .off
+            return isMarkdown
+        case #selector(togglePreviewBeside(_:)):
+            item.state = markdown.view == .both ? .on : .off
+            return isMarkdown
+        case #selector(togglePreviewOnly(_:)):
+            item.state = markdown.view == .preview ? .on : .off
+            return isMarkdown
         case #selector(toggleDistractionFree(_:)):
             item.state = isDistractionFree ? .on : .off
         case #selector(showInPDF(_:)):

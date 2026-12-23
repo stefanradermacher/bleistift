@@ -423,7 +423,7 @@ final class InspectorView: NSView, NSTableViewDataSource, NSTableViewDelegate, N
     /// The entry the insertion point is in stays selected and in view.
     private func selectCurrentItem() {
         guard !isHidden, tab == .outline, let editor else { return }
-        let caret = editor.textView.selectedRange().location
+        let caret = editor.outlineLocation
         guard let index = shownItems.lastIndex(where: { $0.location <= caret }) else {
             table.deselectAll(nil)
             return
@@ -451,7 +451,7 @@ final class InspectorView: NSView, NSTableViewDataSource, NSTableViewDelegate, N
         guard shownItems.indices.contains(row), let editor else { return }
         editor.reveal(shownItems[row])
         // With the arrow keys the list keeps the focus, so the next entry is one key away.
-        if focus { window?.makeFirstResponder(editor.textView) }
+        if focus { editor.focusContent() }
     }
 
     func numberOfRows(in tableView: NSTableView) -> Int { shownItems.count }

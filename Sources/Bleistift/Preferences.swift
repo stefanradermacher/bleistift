@@ -29,6 +29,8 @@ enum Preferences {
     static let changeMarks = "changeMarks"
     static let highlightsSyntax = "highlightsSyntax"
     static let stylesMarkdown = "stylesMarkdown"
+    /// The view Markdown files open in (MarkdownView.rawValue).
+    static let markdownView = "markdownView"
     static let showsDocumentList = "showsDocumentList"
     /// Widths of the document list and of the sidebar of the search in all documents.
     static let documentListWidth = "documentListWidth"
@@ -82,6 +84,7 @@ enum Preferences {
             changeMarks: ChangeMarkStyle.single.rawValue,
             highlightsSyntax: true,
             stylesMarkdown: true,
+            markdownView: MarkdownView.text.rawValue,
             showsDocumentList: false,
             documentListWidth: 220.0,
             showsInspector: false,
@@ -153,6 +156,10 @@ enum Preferences {
         let raw = UInt(defaults.integer(forKey: defaultEncoding))
         let encoding = String.Encoding(rawValue: raw)
         return TextEncoding.all.contains(encoding) ? encoding : .utf8
+    }
+
+    static var markdownViewValue: MarkdownView {
+        MarkdownView(rawValue: defaults.string(forKey: markdownView) ?? "") ?? .text
     }
 
     static var startupActionValue: StartupAction {

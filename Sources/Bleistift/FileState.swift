@@ -30,8 +30,13 @@ struct ViewState: Codable, Equatable {
     var folds: [Int]?
     /// The second half of a split view; the fields above describe the first.
     var split: SplitState?
-    /// The Markdown preview is shown, taking the rest beside this share of the width for the text.
+    /// Up to Build 101: the Markdown preview is shown beside this share of the width for the text.
     var preview: Double?
+    /// The view of a Markdown file (MarkdownView.rawValue), if chosen by hand; otherwise the
+    /// setting decides.
+    var markdownView: String?
+    /// Share of the width for the text beside the preview.
+    var previewShare: Double?
 }
 
 struct SplitState: Codable, Equatable {

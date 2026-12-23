@@ -183,6 +183,7 @@ private struct AppearanceSettings: View {
     @AppStorage(Preferences.highlightsSyntax) private var highlightsSyntax = true
     @AppStorage(Preferences.stylesMarkdown) private var stylesMarkdown = true
     @AppStorage(Preferences.highlightsOccurrences) private var highlightsOccurrences = true
+    @AppStorage(Preferences.markdownView) private var markdownView = MarkdownView.text.rawValue
     @AppStorage(Preferences.showsLineNumbers) private var showsLineNumbers = true
     @AppStorage(Preferences.wrapsLines) private var wrapsLines = true
     @AppStorage(Preferences.showsInvisibles) private var showsInvisibles = false
@@ -219,9 +220,21 @@ private struct AppearanceSettings: View {
 
             Section {
                 Toggle("Syntax hervorheben", isOn: $highlightsSyntax)
-                Toggle("Markdown gestaltet darstellen", isOn: $stylesMarkdown)
                 Toggle("Aktuelle Zeile hervorheben", isOn: $highlightsCurrentLine)
                 Toggle("Vorkommen des ausgewählten Worts hervorheben", isOn: $highlightsOccurrences)
+            }
+
+            Section {
+                Picker("Markdown-Dateien öffnen als:", selection: $markdownView) {
+                    ForEach(MarkdownView.allCases, id: \.rawValue) { view in
+                        Text(view.title).tag(view.rawValue)
+                    }
+                }
+                Toggle("Markdown gestaltet darstellen", isOn: $stylesMarkdown)
+            } footer: {
+                Text("Eine Datei, die du auf eine andere Ansicht umschaltest, öffnet Bleistift wieder in dieser.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
             }
 
             Section {

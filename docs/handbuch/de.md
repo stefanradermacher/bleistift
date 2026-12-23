@@ -232,7 +232,13 @@ Ein ↩ in einem Listenpunkt beginnt den nächsten, mit derselben Einrückung, b
 
 ## Markdown-Vorschau
 
-In einer Markdown-Datei zeigt „Darstellung → Markdown-Vorschau“ (⌥⌘P) rechts neben dem Text, wie er gesetzt aussieht: Überschriften, Hervorhebungen, Listen und Aufgabenlisten, Zitate, Codeblöcke, Tabellen und Links. Die Vorschau folgt dem Tippen nach einem kurzen Augenblick und scrollt mit, ausgerichtet an den Überschriften. Links öffnen sich im Browser. Die Vorschau lädt nichts aus dem Internet; Bilder neben der Datei zeigt sie nur, wenn Bleistift sie lesen darf, sonst steht an ihrer Stelle ihre Beschreibung.
+Eine Markdown-Datei hat drei Ansichten: „Nur Text“, „Text und Vorschau“ (⌥⌘P) und „Nur Vorschau“ (⌃⌘P). Du wechselst sie unter „Darstellung → Markdown-Vorschau“ oder mit dem Umschalter rechts in der Statusleiste; dasselbe Kürzel ein zweites Mal führt zurück zum Text. Die Stelle im Dokument bleibt dabei erhalten.
+
+Die Vorschau zeigt, wie der Text gesetzt aussieht: Überschriften, Hervorhebungen, Listen und Aufgabenlisten, Zitate, Codeblöcke, Tabellen und Links. Neben dem Text folgt sie dem Tippen nach einem kurzen Augenblick und scrollt mit. Links öffnen sich im Browser. Die Vorschau lädt nichts aus dem Internet; Bilder neben der Datei zeigt sie nur, wenn Bleistift sie lesen darf, sonst steht an ihrer Stelle ihre Beschreibung.
+
+„Nur Vorschau“ ist zum Lesen da: Das gesetzte Dokument füllt das Fenster, in einer Spalte mit angenehmer Zeilenlänge. Suchen (⌘F) und die Gliederung arbeiten dann in der Vorschau. Befehle, die den Text ändern, sind so lange abgeschaltet, auch Widerrufen.
+
+In welcher Ansicht Markdown-Dateien aufgehen, legt „Einstellungen → Darstellung → Markdown-Dateien öffnen als“ fest. Schaltest du eine Datei auf eine andere Ansicht um, öffnet Bleistift sie wieder in dieser. Neue und leere Dokumente zeigen immer den Text.
 
 ![Eine Markdown-Notiz, gestaltet und mit Vorschau](docs/screenshots/3-vorschau.png)
 
@@ -337,7 +343,7 @@ Unten im Fenster stehen Zeile und Spalte, die Größe der Auswahl, Sprache, Einr
 
 - Allgemein: was beim Start ohne Datei geschieht, Tabs oder Fenster, die Standard-App für Text und Code und der Befehl `bleistift` für das Terminal
 - Dateien: automatisches Sichern, wie viele frühere Fassungen bleiben, Aufräumen beim Sichern, Kodierung und Zeilenenden für neue Dokumente
-- Darstellung: Schrift, Zeilenhöhe (von +0 % bis +100 % über das, was die Schrift braucht, voreingestellt +20 %), Vorgaben für neue Fenster, Hervorhebung von Syntax, Markdown, aktueller Zeile und Vorkommen des ausgewählten Worts, Änderungen im Lineal
+- Darstellung: Schrift, Zeilenhöhe (von +0 % bis +100 % über das, was die Schrift braucht, voreingestellt +20 %), Vorgaben für neue Fenster, Hervorhebung von Syntax, aktueller Zeile und Vorkommen des ausgewählten Worts, Ansicht und Gestaltung von Markdown-Dateien, Änderungen im Lineal
 - Bearbeiten: Tabbreite und Einrückung, Klammern automatisch schließen, Bild ↑/↓, Pos1 und Ende, Umbruchspalte
 - Schreiben: Schreibmaschinen-Modus, Fokus-Modus und die Breite der Textspalte im ablenkungsfreien Modus
 - Log-Dateien: die Muster für Log-Dateien, je mit „Nur lesen“, und der Hinweis beim Öffnen
@@ -373,7 +379,8 @@ Alle Kürzel sind normale Menübefehle. In den Systemeinstellungen unter „Tast
 | Zur anderen Hälfte, Teilung aufheben | ⌥⌘J, ⌃⇧⌘W |
 | Dokumentliste, Inspektor | ⌃⌘S, ⌥⌘0 |
 | Nächster, voriger Unterschied im Vergleich | ⌃⌘↓, ⌃⌘↑ |
-| Markdown-Vorschau, ablenkungsfreier Modus | ⌥⌘P, ⌃⇧⌘F |
+| Markdown-Vorschau neben dem Text, allein | ⌥⌘P, ⌃⌘P |
+| Ablenkungsfreier Modus | ⌃⇧⌘F |
 | Markdown fett, kursiv, Code, Link | ⌃⌘B, ⌃⌘I, ⌃⌘C, ⌃⌘K |
 | Nächstes, voriges Dokument | ⌥⌘→, ⌥⌘← |
 | Dokument 1 bis 8, letztes Dokument | ⌘1 – ⌘8, ⌘9 |

@@ -133,8 +133,10 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
 
     // MARK: - NSWindowDelegate
 
+    /// Behind the Markdown preview alone, undoing would change the text out of sight.
     func windowWillReturnUndoManager(_ window: NSWindow) -> UndoManager? {
-        (document as? NSDocument)?.undoManager
+        if let editor, editor.markdown.view == .preview { return editor.markdown.noUndo }
+        return (document as? NSDocument)?.undoManager
     }
 
     func windowDidEndLiveResize(_ notification: Notification) {

@@ -5,14 +5,16 @@ import Foundation
 ///
 /// The reader marks every run of text with the blocks it stands in (list, list item, paragraph
 /// …) and its inline style; the blocks are opened and closed here as the runs go by. Task list
-/// items ("- [ ] …") come through as plain text and get their check boxes here. Headings are
-/// numbered, so the preview can follow the scroll position of the text.
+/// items ("- [ ] …") come through as plain text and get their check boxes here. Blocks carry the
+/// line they start at in the source (`data-line`), so the preview and the text can show the
+/// same place.
 enum MarkdownRenderer {
     /// `image` turns the address of an image into what the page can show (a data URL), or nil
     /// when the image cannot be read; then its description stands in for it.
     static func html(from markdown: String, image: @escaping (URL) -> String? = { _ in nil }) -> String {
         let options = AttributedString.MarkdownParsingOptions(
-            allowsExtendedAttributes: false, interpretedSyntax: .full, failurePolicy: .returnPartiallyParsedIfPossible)
+            allowsExtendedAttributes: false, interpretedSyntax: .full, failurePolicy: .returnPartiallyParsedIfPossible,
+            appliesSourcePositionAttributes: true)
         guard let document = try? AttributedString(markdown: markdown, options: options) else {
             return "<pre>" + escape(markdown) + "</pre>"
         }
@@ -22,26 +24,10 @@ enum MarkdownRenderer {
                          blocks: run.presentationIntent?.components.reversed() ?? [],
                          inline: run.inlinePresentationIntent ?? [],
                          link: run.link,
-                         image: run.imageURL)
+                         image: run.imageURL,
+                         line: run.markdownSourcePosition?.startLine)
         }
         return renderer.finish()
-    }
-
-    /// The lines of the Markdown source that are headings, outside code blocks: the anchors
-    /// for following the scroll position.
-    static func headingLines(in markdown: String) -> [Int] {
-        var lines: [Int] = []
-        var inFence = false
-        var number = 0
-        markdown.enumerateLines { line, _ in
-            number += 1
-            let trimmed = line.trimmingCharacters(in: .whitespaces)
-            if trimmed.hasPrefix("```") || trimmed.hasPrefix("~~~") { inFence.toggle(); return }
-            guard !inFence, line.hasPrefix("#") else { return }
-            let hashes = line.prefix { $0 == "#" }.count
-            if hashes <= 6, line.dropFirst(hashes).first == " " { lines.append(number) }
-        }
-        return lines
     }
 
     static func escape(_ text: String) -> String {
@@ -65,18 +51,17 @@ enum MarkdownRenderer {
         /// The blocks open at the moment, outermost first.
         private var open: [PresentationIntent.IntentType] = []
         private var tableColumns: [PresentationIntent.TableColumn] = []
-        private var headingCount = 0
         private var startsListItem = false
         private var inTableBody = false
 
         mutating func add(text: String, blocks: [PresentationIntent.IntentType], inline: InlinePresentationIntent,
-                          link: URL?, image: URL?) {
+                          link: URL?, image: URL?, line: Int?) {
             // Close the blocks this run is no longer in, open the new ones.
             var common = 0
             while common < open.count, common < blocks.count, open[common].identity == blocks[common].identity { common += 1 }
             while open.count > common { close(open.removeLast()) }
             for block in blocks[common...] {
-                openBlock(block)
+                openBlock(block, line: line)
                 open.append(block)
             }
             if case .codeBlock = blocks.last?.kind {
@@ -122,12 +107,12 @@ enum MarkdownRenderer {
             return checkbox + result
         }
 
-        private mutating func openBlock(_ block: PresentationIntent.IntentType) {
+        private mutating func openBlock(_ block: PresentationIntent.IntentType, line: Int?) {
+            let position = line.map { " data-line=\"\($0)\"" } ?? ""
             switch block.kind {
-            case .paragraph: html += "<p>"
+            case .paragraph: html += "<p\(position)>"
             case .header(let level):
-                headingCount += 1
-                html += "<h\(level) id=\"h\(headingCount)\">"
+                html += "<h\(level)\(position)>"
             case .orderedList: html += "<ol>"
             case .unorderedList: html += "<ul>"
             case .listItem:
@@ -135,17 +120,17 @@ enum MarkdownRenderer {
                 startsListItem = true
             case .codeBlock(let language):
                 let attribute = language.map { " class=\"language-\(escape($0))\"" } ?? ""
-                html += "<pre><code\(attribute)>"
+                html += "<pre\(position)><code\(attribute)>"
             case .blockQuote: html += "<blockquote>"
-            case .thematicBreak: html += "<hr>"
+            case .thematicBreak: html += "<hr\(position)>"
             case .table(let columns):
                 tableColumns = columns
                 inTableBody = false
                 html += "<table>"
-            case .tableHeaderRow: html += "<thead><tr>"
+            case .tableHeaderRow: html += "<thead><tr\(position)>"
             case .tableRow:
                 if !inTableBody { html += "<tbody>"; inTableBody = true }
-                html += "<tr>"
+                html += "<tr\(position)>"
             case .tableCell(let column):
                 let header = open.last.map { if case .tableHeaderRow = $0.kind { true } else { false } } ?? false
                 let alignment = column < tableColumns.count ? tableColumns[column].alignment : .left

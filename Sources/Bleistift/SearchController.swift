@@ -53,6 +53,14 @@ final class SearchController: FindBarDelegate {
     let bar = FindBar()
     let marksView = MatchMarksView()
 
+    /// The Markdown preview, while it is shown without the text: then it is what is searched.
+    private weak var preview: MarkdownPreview?
+    /// The selected match in the preview, which has no selection like the text.
+    private var previewIndex: Int?
+    /// Where the matches stand in the preview, from 0 (top) to 1 (bottom).
+    private var previewMarks: [CGFloat] = []
+    private var searchedText: String { preview?.plainText ?? textView.string }
+
     private var matches: [NSTextCheckingResult] = []
     private var highlighted = false
     /// Where the typed search started; the first match from here is selected while typing.
@@ -88,6 +96,25 @@ final class SearchController: FindBarDelegate {
         if isVisible, bar.mode != .goToLine, !matches.isEmpty { highlightMatches() }
     }
 
+    /// Searches in the Markdown preview, or in the text again (nil).
+    func retarget(preview: MarkdownPreview?) {
+        guard preview !== self.preview else { return }
+        clearHighlights()
+        self.preview = preview
+        matches = []
+        previewIndex = nil
+        previewMarks = []
+        scope = nil
+        anchor = 0
+        bar.searchesPreview = preview != nil
+        // The preview calls once it has its text.
+        preview?.onTextChange = { [weak self] in
+            guard let self, isVisible, bar.mode != .goToLine else { return }
+            search(selectingFirst: false)
+        }
+        if preview == nil, isVisible, bar.mode != .goToLine { search(selectingFirst: false) }
+    }
+
     var isVisible: Bool { !bar.isHidden }
     /// The editor moves the text below the bar while it is shown.
     var onVisibilityChange: ((Bool) -> Void)?
@@ -96,7 +123,28 @@ final class SearchController: FindBarDelegate {
 
     func show(_ mode: FindBar.Mode) {
         let wasVisible = isVisible
+        let mode = preview != nil && mode == .replace ? .find : mode
         bar.setMode(mode)
+        if let preview, mode != .goToLine {
+            bar.isHidden = false
+            onVisibilityChange?(true)
+            bar.focusSearchField()
+            let before = bar.searchField.stringValue
+            preview.searchStart { [weak self] selected, offset in
+                guard let self else { return }
+                anchor = offset
+                // Typed meanwhile: that is the search term, and it was searched already.
+                guard bar.searchField.stringValue == before else { return }
+                if !selected.isEmpty, selected.utf16.count < 2000 {
+                    takeSearchText(selected)
+                } else if bar.searchField.stringValue.isEmpty, let shared = Self.findPasteboardText {
+                    bar.setSearchText(bar.isRegularExpression ? NSRegularExpression.escapedPattern(for: shared) : shared)
+                }
+                bar.searchField.currentEditor()?.selectAll(nil)
+                search(selectingFirst: false)
+            }
+            return
+        }
         if mode != .goToLine {
             let selection = textView.selectedRange()
             let text = textView.string as NSString
@@ -132,6 +180,12 @@ final class SearchController: FindBarDelegate {
         bar.isHidden = true
         onVisibilityChange?(false)
         clearHighlights()
+        if let preview {
+            // The match stays selected, as in the text.
+            if let previewIndex, matches.indices.contains(previewIndex) { preview.select(matches[previewIndex].range) }
+            preview.focus()
+            return
+        }
         textView.window?.makeFirstResponder(textView)
     }
 
@@ -143,6 +197,7 @@ final class SearchController: FindBarDelegate {
         pendingSearch?.cancel()
         pendingSearch = nil
         clearHighlights()
+        previewIndex = nil
         let query = bar.query
         bar.setError(false)
         guard !query.isEmpty else {
@@ -152,7 +207,7 @@ final class SearchController: FindBarDelegate {
             return
         }
         do {
-            matches = try query.matches(in: textView.string, range: scope)
+            matches = try query.matches(in: searchedText, range: scope)
         } catch SearchQuery.Failure.invalidPattern(let message) {
             matches = []
             bar.setError(true)
@@ -173,7 +228,7 @@ final class SearchController: FindBarDelegate {
     private func textDidChange() {
         guard document.textStorage.editedMask.contains(.editedCharacters) else { return }
         adjustScope()
-        guard isVisible, bar.mode != .goToLine else { return }
+        guard preview == nil, isVisible, bar.mode != .goToLine else { return }
         // Searching again after every keystroke is wasted work; after a pause it is enough.
         pendingSearch?.cancel()
         let work = DispatchWorkItem { [weak self] in self?.search(selectingFirst: false) }
@@ -189,7 +244,7 @@ final class SearchController: FindBarDelegate {
         }
         if !isVisible || pendingSearch != nil {
             let query = bar.query
-            matches = (try? query.matches(in: textView.string, range: scope)) ?? []
+            matches = (try? query.matches(in: searchedText, range: scope)) ?? []
             pendingSearch?.cancel()
             pendingSearch = nil
         }
@@ -202,7 +257,8 @@ final class SearchController: FindBarDelegate {
             if isVisible { updateStatus() }
             return
         }
-        let selection = textView.selectedRange()
+        let selection = preview == nil ? textView.selectedRange()
+            : currentIndex.map { matches[$0].range } ?? NSRange(location: anchor, length: 0)
         let start = backwards ? selection.location : selection.upperBound
         var wrapped = false
         var match = self.match(from: start, backwards: backwards, strictly: true)
@@ -234,6 +290,14 @@ final class SearchController: FindBarDelegate {
     }
 
     private func select(_ match: NSTextCheckingResult, indicate: Bool) {
+        if let preview {
+            previewIndex = matches.firstIndex { $0.range == match.range }
+            // Without the bar, nothing would take a highlight away again; a click does so with
+            // the selection.
+            isVisible ? preview.showCurrentMatch(match.range) : preview.select(match.range)
+            updateMarks()
+            return
+        }
         textView.setSelectedRange(match.range)
         textView.scrollRangeToVisible(match.range)
         if indicate { textView.showFindIndicator(for: match.range) }
@@ -242,6 +306,7 @@ final class SearchController: FindBarDelegate {
     }
 
     private var currentIndex: Int? {
+        if preview != nil { return previewIndex.flatMap { matches.indices.contains($0) ? $0 : nil } }
         let selection = textView.selectedRange()
         return matches.firstIndex { $0.range == selection }
     }
@@ -263,6 +328,14 @@ final class SearchController: FindBarDelegate {
     // MARK: - Highlighting
 
     private func highlightMatches() {
+        if let preview {
+            highlighted = true
+            preview.highlight(matches.prefix(5000).map(\.range)) { [weak self] marks in
+                self?.previewMarks = marks
+                self?.updateMarks()
+            }
+            return
+        }
         guard let content = layoutManager.textContentManager else { return }
         let start = content.documentRange.location
         let color = NSColor.findHighlightColor.withAlphaComponent(0.45)
@@ -279,7 +352,11 @@ final class SearchController: FindBarDelegate {
     }
 
     private func clearHighlights() {
-        if highlighted {
+        if let preview {
+            if highlighted { preview.clearHighlights() }
+            highlighted = false
+            previewMarks = []
+        } else if highlighted {
             layoutManager.removeRenderingAttribute(.backgroundColor, for: layoutManager.documentRange)
             highlighted = false
             textView.redrawFragments()
@@ -290,6 +367,11 @@ final class SearchController: FindBarDelegate {
 
     private func updateMarks() {
         guard isVisible, highlighted else { return }
+        if preview != nil {
+            marksView.marks = previewMarks
+            marksView.current = currentIndex.flatMap { previewMarks.indices.contains($0) ? previewMarks[$0] : nil }
+            return
+        }
         let lines = max(document.lineIndex.lineCount - 1, 1)
         let lineIndex = document.lineIndex
         marksView.marks = matches.prefix(20_000).map { CGFloat(lineIndex.lineNumber(at: $0.range.location) - 1) / CGFloat(lines) }
@@ -299,7 +381,7 @@ final class SearchController: FindBarDelegate {
     // MARK: - Replacing
 
     private func updatePreview() {
-        guard isVisible, bar.mode == .replace, bar.isRegularExpression, let index = currentIndex,
+        guard preview == nil, isVisible, bar.mode == .replace, bar.isRegularExpression, let index = currentIndex,
               let replacement = try? bar.query.replacement(for: matches[index], in: textView.string, template: bar.replacementTemplate)
         else { return bar.setPreview(nil) }
         let visible = replacement.replacingOccurrences(of: "\n", with: "⏎").replacingOccurrences(of: "\t", with: "⇥")
@@ -309,6 +391,7 @@ final class SearchController: FindBarDelegate {
     /// Replaces the selected match and goes to the next one; if the selection is no match,
     /// only goes to the next one.
     func replace() {
+        guard preview == nil else { return NSSound.beep() }
         ensureMatches()
         guard let index = currentIndex else { return findNext(backwards: false) }
         let match = matches[index]
@@ -326,6 +409,7 @@ final class SearchController: FindBarDelegate {
 
     /// Replaces every match in one step, which one undo takes back.
     func replaceAll() {
+        guard preview == nil else { return NSSound.beep() }
         ensureMatches()
         guard !matches.isEmpty else { return NSSound.beep() }
         let string = textView.string
@@ -354,6 +438,7 @@ final class SearchController: FindBarDelegate {
 
     /// Selects every match; typing at all of them follows with multiple insertion points.
     func selectAll() {
+        guard preview == nil else { return NSSound.beep() }
         ensureMatches()
         guard !matches.isEmpty else { return NSSound.beep() }
         textView.selectedRanges = matches.map { NSValue(range: $0.range) }
@@ -406,6 +491,7 @@ final class SearchController: FindBarDelegate {
         let location = min(start + column - 1, lineEnd)
         close()
         textView.setSelectedRange(NSRange(location: location, length: 0))
+        if let preview { return preview.reveal(line: line) }
         textView.scrollRangeToVisible(NSRange(location: location, length: 0))
         textView.centerSelectionInVisibleArea(nil)
         textView.showFindIndicator(for: text.lineRange(for: NSRange(location: location, length: 0)))
@@ -438,12 +524,25 @@ final class SearchController: FindBarDelegate {
 
     /// Takes the selection as search term without opening the bar (⌘E).
     func useSelection() {
+        if let preview {
+            preview.searchStart { [weak self] selected, offset in
+                guard let self, !selected.isEmpty else { return NSSound.beep() }
+                takeSearchText(selected)
+                anchor = offset
+                previewIndex = nil
+                if isVisible { search(selectingFirst: false) } else { matches = [] }
+            }
+            return
+        }
         let selection = textView.selectedRange()
         guard selection.length > 0 else { return NSSound.beep() }
-        let selected = (textView.string as NSString).substring(with: selection)
+        takeSearchText((textView.string as NSString).substring(with: selection))
+        if isVisible { search(selectingFirst: false) } else { matches = [] }
+    }
+
+    private func takeSearchText(_ selected: String) {
         Self.findPasteboardText = selected
         bar.setSearchText(bar.isRegularExpression ? NSRegularExpression.escapedPattern(for: selected) : selected)
-        if isVisible { search(selectingFirst: false) } else { matches = [] }
     }
 
     // MARK: - Find pasteboard

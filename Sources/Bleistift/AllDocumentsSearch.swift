@@ -200,6 +200,7 @@ final class AllDocumentsSearch {
         let length = (textView.string as NSString).length
         guard item.range.upperBound <= length else { return }
         textView.setSelectedRange(item.range)
+        if controller.editor?.revealInPreview(item.range.location) == true { return }
         textView.scrollRangeToVisible(item.range)
         textView.showFindIndicator(for: item.range)
     }

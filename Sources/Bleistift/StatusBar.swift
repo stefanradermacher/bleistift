@@ -25,6 +25,9 @@ final class StatusBar: NSView, NSMenuDelegate {
     private let indentationButton = NSPopUpButton(frame: .zero, pullsDown: true)
     private let encodingButton = NSPopUpButton(frame: .zero, pullsDown: true)
     private let lineEndingButton = NSPopUpButton(frame: .zero, pullsDown: true)
+    /// Text, both, or preview; only for Markdown files.
+    private let viewSwitcher = NSSegmentedControl()
+    var onMarkdownViewChosen: ((MarkdownView) -> Void)?
     private weak var document: TextDocument?
 
     init(document: TextDocument) {
@@ -54,12 +57,23 @@ final class StatusBar: NSView, NSMenuDelegate {
         indentationButton.toolTip = String(localized: "Einrückung dieses Dokuments")
         encodingButton.toolTip = String(localized: "Zeichenkodierung beim Sichern")
         lineEndingButton.toolTip = String(localized: "Zeilenenden beim Sichern")
+        viewSwitcher.segmentCount = MarkdownView.allCases.count
+        viewSwitcher.trackingMode = .selectOne
+        viewSwitcher.controlSize = .small
+        viewSwitcher.isHidden = true
+        viewSwitcher.target = self
+        viewSwitcher.action = #selector(markdownViewChosen(_:))
+        for (segment, view) in MarkdownView.allCases.enumerated() {
+            viewSwitcher.setImage(NSImage(systemSymbolName: view.symbol, accessibilityDescription: view.title), forSegment: segment)
+            viewSwitcher.setToolTip(view.toolTip, forSegment: segment)
+            viewSwitcher.setWidth(26, forSegment: segment)
+        }
         buildMenus()
 
         let separator = NSBox()
         separator.boxType = .separator
 
-        let stack = NSStackView(views: [position, countButton, NSView(), mode, languageButton, indentationButton, encodingButton, lineEndingButton])
+        let stack = NSStackView(views: [position, countButton, NSView(), mode, viewSwitcher, languageButton, indentationButton, encodingButton, lineEndingButton])
         stack.orientation = .horizontal
         stack.spacing = 12
         stack.edgeInsets = NSEdgeInsets(top: 0, left: 10, bottom: 0, right: 6)
@@ -215,6 +229,19 @@ final class StatusBar: NSView, NSMenuDelegate {
         }
         encodingButton.synchronizeTitleAndSelectedItem()
         lineEndingButton.synchronizeTitleAndSelectedItem()
+    }
+
+    /// The view of a Markdown file; nil for any other file, which has no switcher. The preview
+    /// alone shows no insertion point, so there is no position either.
+    func showMarkdownView(_ view: MarkdownView?) {
+        viewSwitcher.isHidden = view == nil
+        viewSwitcher.selectedSegment = view.flatMap { MarkdownView.allCases.firstIndex(of: $0) } ?? -1
+        position.isHidden = view == .preview
+    }
+
+    @objc private func markdownViewChosen(_ sender: NSSegmentedControl) {
+        guard MarkdownView.allCases.indices.contains(sender.selectedSegment) else { return }
+        onMarkdownViewChosen?(MarkdownView.allCases[sender.selectedSegment])
     }
 
     /// Shows line and column of the insertion point, and the size of the selection.

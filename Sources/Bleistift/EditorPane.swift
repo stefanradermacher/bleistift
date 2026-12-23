@@ -732,6 +732,14 @@ final class EditorPane: NSViewController, NSTextViewDelegate, NSTextLayoutManage
         }
     }
 
+    /// Scrolls to a line after the pane got another width: the text is laid out first, because
+    /// estimated heights would lead to another place.
+    func scrollAfterResize(toOffset offset: Int) {
+        view.layoutSubtreeIfNeeded()
+        layOutEverything()
+        scroll(toOffset: offset)
+    }
+
     private func layOutEverything() {
         guard view.window != nil, document.lineIndex.lineCount <= Self.fullLayoutLineLimit,
               document.textStorage.length <= Self.fullLayoutLimit

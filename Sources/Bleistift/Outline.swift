@@ -89,7 +89,7 @@ extension EditorViewController {
     /// The entry the insertion point is in: the last one before it.
     var currentOutlineIndex: (items: [OutlineItem], index: Int?) {
         let items = Outline.items(in: document)
-        let caret = textView.selectedRange().location
+        let caret = outlineLocation
         return (items, items.lastIndex { $0.location <= caret })
     }
 
@@ -98,6 +98,7 @@ extension EditorViewController {
         guard item.location <= text.length else { return }
         let range = NSRange(location: item.location, length: 0)
         textView.setSelectedRange(range)
+        if revealInPreview(item.location) { return }
         textView.scrollRangeToVisible(range)
         textView.centerSelectionInVisibleArea(nil)
         textView.showFindIndicator(for: text.lineRange(for: range))

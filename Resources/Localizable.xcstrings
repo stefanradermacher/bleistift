@@ -121,6 +121,16 @@
         }
       }
     },
+    "Eine Datei, die du auf eine andere Ansicht umschaltest, öffnet Bleistift wieder in dieser." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you switch a file to another view, Bleistift opens it in that view again."
+          }
+        }
+      }
+    },
     "Er kommt mit Bleistift und ist mit jedem Update auf dem neuesten Stand. Entfernen lässt er sich im Terminal mit bleistift --uninstall, zusammen mit dem Kurzbefehl b." : {
       "localizations" : {
         "en" : {
@@ -197,6 +207,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "macOS asks for each format separately, so for all formats several times in a row. If you decline once, Bleistift stops asking. CSV is not part of “All Formats”, as tables are usually better off in a spreadsheet. Bleistift does not offer HTML: macOS ties it to the default browser, so links would end up in Bleistift. Reset gives a format back to the app it had before, otherwise TextEdit."
+          }
+        }
+      }
+    },
+    "Markdown-Dateien öffnen als:" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Markdown files as:"
           }
         }
       }
@@ -291,12 +311,42 @@
         }
       }
     },
+    "Nur Text" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text Only"
+          }
+        }
+      }
+    },
+    "Nur Vorschau" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview Only"
+          }
+        }
+      }
+    },
     "OK" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "OK"
+          }
+        }
+      }
+    },
+    "Text und Vorschau" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text and Preview"
           }
         }
       }

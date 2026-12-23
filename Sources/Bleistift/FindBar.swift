@@ -198,6 +198,17 @@ final class FindBar: NSView, NSTextFieldDelegate, NSMenuDelegate {
         setError(false)
     }
 
+    /// In the Markdown preview there is nothing to replace and no selection to search in.
+    var searchesPreview = false {
+        didSet {
+            options.setEnabled(!searchesPreview, forSegment: Option.selection.rawValue)
+            if searchesPreview {
+                searchesInSelection = false
+                if mode == .replace { setMode(.find) }
+            }
+        }
+    }
+
     func setSearchText(_ text: String) {
         searchField.stringValue = text
         searchField.invalidateIntrinsicContentSize()

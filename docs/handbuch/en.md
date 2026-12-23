@@ -221,7 +221,13 @@ In Markdown files, Bleistift shows the markup right in the text: headings are la
 
 ## Markdown preview
 
-In a Markdown file, “View → Markdown Preview” (⌥⌘P) shows beside the text how it looks when set: headings, emphasis, lists and task lists, quotes, code blocks, tables, and links. The preview follows your typing after a short moment and scrolls along, aligned at the headings. Links open in the browser. The preview loads nothing from the internet; it shows images next to the file only if Bleistift may read them, otherwise their description stands in their place.
+A Markdown file has three views: “Text Only”, “Text and Preview” (⌥⌘P), and “Preview Only” (⌃⌘P). You switch between them in “View → Markdown Preview” or with the switcher on the right of the status bar; the same shortcut a second time leads back to the text. Your place in the document is kept.
+
+The preview shows how the text looks when set: headings, emphasis, lists and task lists, quotes, code blocks, tables, and links. Beside the text, it follows your typing after a short moment and scrolls along. Links open in the browser. The preview loads nothing from the internet; it shows images next to the file only if Bleistift may read them, otherwise their description stands in their place.
+
+“Preview Only” is for reading: the set document fills the window, in a column with a comfortable line length. Find (⌘F) and the outline then work in the preview. Commands that change the text are turned off meanwhile, including Undo.
+
+“Settings → Appearance → Open Markdown files as” decides which view Markdown files open in. If you switch a file to another view, Bleistift opens it in that view again. New and empty documents always show the text.
 
 ![A formatted Markdown note with its preview](docs/screenshots/en/3-preview.png)
 
@@ -326,7 +332,7 @@ At the bottom of the window are line and column, the size of the selection, lang
 
 - General: what happens when the app starts without a file, tabs or windows, the default app for text and code, and the command `bleistift` for the Terminal
 - Files: saving automatically, how many earlier versions are kept, tidying up when saving, and encoding and line endings for new documents
-- Appearance: font, line height (from +0% to +100% over what the font needs, +20% by default), defaults for new windows, highlighting of syntax, Markdown, the current line, and occurrences of the selected word, and changes in the ruler
+- Appearance: font, line height (from +0% to +100% over what the font needs, +20% by default), defaults for new windows, highlighting of syntax, the current line, and occurrences of the selected word, view and formatting of Markdown files, and changes in the ruler
 - Editing: tab width and indentation, closing brackets automatically, Page Up/Down, Home, and End, and the wrap column
 - Writing: typewriter mode, focus mode, and the width of the text column in distraction-free mode
 - Log Files: the patterns for log files, each with “Read Only”, and the notice on opening
@@ -362,7 +368,8 @@ All shortcuts are ordinary menu commands. They can be changed in System Settings
 | Go to other half, close split | ⌥⌘J, ⌃⇧⌘W |
 | Document list, inspector | ⌃⌘S, ⌥⌘0 |
 | Next, previous difference in a comparison | ⌃⌘↓, ⌃⌘↑ |
-| Markdown preview, distraction-free mode | ⌥⌘P, ⌃⇧⌘F |
+| Markdown preview beside the text, alone | ⌥⌘P, ⌃⌘P |
+| Distraction-free mode | ⌃⇧⌘F |
 | Markdown bold, italic, code, link | ⌃⌘B, ⌃⌘I, ⌃⌘C, ⌃⌘K |
 | Next, previous document | ⌥⌘→, ⌥⌘← |
 | Documents 1 to 8, last document | ⌘1 – ⌘8, ⌘9 |
