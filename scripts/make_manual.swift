@@ -516,7 +516,7 @@ if let document = PDFDocument(url: url) {
         PDFDocumentAttribute.subjectAttribute: documentSubject,
         PDFDocumentAttribute.creatorAttribute: "Bleistift",
     ]
-    let temporary = url.deletingLastPathComponent().appendingPathComponent("tmp-handbuch.pdf")
+    let temporary = url.deletingLastPathComponent().appendingPathComponent("tmp-" + url.lastPathComponent)
     if document.write(to: temporary) {
         try? FileManager.default.removeItem(at: url)
         try? FileManager.default.moveItem(at: temporary, to: url)
