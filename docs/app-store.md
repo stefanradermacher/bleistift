@@ -1,6 +1,6 @@
 # App-Store-Unterlagen
 
-Vorbereitete Texte und Angaben für den Eintrag in App Store Connect. Zeichenzahlen sind Apples Obergrenzen. Stand: Version 1.0, Texte nach der Umbenennung in Bleistift am 25.11.2026 überarbeitet.
+Vorbereitete Texte und Angaben für den Eintrag in App Store Connect. Zeichenzahlen sind Apples Obergrenzen. Stand: Version 1.0.1, Texte am 29.12.2026 ergänzt: Die neuen Funktionen stehen in der Beschreibung in ihren Abschnitten, dazu „Neue Funktionen“, ein Werbetext zur Version und Hinweise für die Prüfung. Version 1.0 ist am 29.12.2026 erschienen.
 
 ## Grunddaten
 
@@ -27,32 +27,38 @@ Die Beschreibung folgt dem Leitsatz: Sie beginnt mit den drei Abschnitten Text, 
 
 Texteditor für Text, Markup und Code: Markdown gestaltet und mit Vorschau, Suchleiste, Textbefehle, Gliederung, eine Sitzung, die nichts vergisst. Kostenlos, werbefrei.
 
+Für Version 1.0.1 **statt** des allgemeinen Texts eintragen. Nach einigen Wochen wieder den allgemeinen nehmen; der Werbetext lässt sich ohne neue Version ändern.
+
+Neu in 1.0.1: Markdown auch ganz als Vorschau, Log-Dateien, die mitlaufen, LaTeX mit Sprung ins PDF, C, C++ und Java. Kostenlos, werbefrei.
+
 ## Beschreibung (4000)
 
 Bleistift ist ein Texteditor für den Mac, für Text, Markup und Code: für einfachen Text, den man oft umformt, für Notizen und Dokumente in Markdown und genauso für Quelltexte. Kein IDE-Ersatz, sondern ein Werkzeug zum Schreiben. Keine Anmeldung, keine Werbung.
 
 Text
-• Menü „Text“ mit Befehlen für Zeilen, Absätze, Leerraum, Schreibweise, Spalten und Kodierungen: Zeilen sortieren und verbinden, Dubletten entfernen, Absätze umbrechen und vieles mehr
-• Ohne Auswahl wirkt jeder Befehl auf das, was sinnvoll ist: das Dokument, die Zeile, den Absatz oder das Wort
+• Menü „Text“ mit Befehlen für Zeilen, Absätze, Leerraum, Schreibweise, Spalten und Kodierungen, etwa Zeilen sortieren und verbinden oder Dubletten entfernen
+• Ohne Auswahl wirkt jeder Befehl auf das, was sinnvoll ist, vom Wort bis zum Dokument
 • Befehlspalette: jeder Befehl mit ein paar Buchstaben erreichbar
 • Schreibmaschinen-Modus, der die aktuelle Zeile in der Mitte hält, Fokus-Modus und ablenkungsfreier Vollbildmodus
 
 Markup
 • Markdown gestaltet direkt im Text: Überschriften, Fett, Kursiv, Code, Links und Zitate, die Zeichen bleiben dabei sichtbar
 • Listen, Aufgaben und Zitate setzen sich beim Zeilenumbruch fort; Fett, Kursiv, Code und Links per Tastenkürzel
-• Vorschau neben dem Text, die beim Tippen mitläuft, und Druck fertig gesetzt wie in der Vorschau
+• Vorschau neben dem Text, die beim Tippen mitläuft, oder allein im ganzen Fenster; Druck fertig gesetzt wie in der Vorschau
 • Markdown-Tabellen auf einen Befehl ausrichten, JSON formatieren oder verkleinern
 • HTML, XML, YAML, JSON und CSS mit Syntaxhervorhebung, die meisten auch mit Gliederung
+• LaTeX mit Syntaxhervorhebung und Gliederung; mit SyncTeX springst du aus dem Text zur Stelle im PDF und zurück
 
 Code
-• Syntaxhervorhebung für Swift, PHP, JavaScript, Python, Shell, SQL, Lua und weitere Sprachen; eigene Sprachen als kleine YAML-Dateien
+• Syntaxhervorhebung für Swift, C, C++, Java, PHP, JavaScript, Python, Shell, SQL, Lua und weitere Sprachen; eigene Sprachen als kleine YAML-Dateien
 • Gliederung: Mit ⇧⌘O springst du zu jeder Überschrift, Klasse und Funktion
 • Klammern und Anführungszeichen schließen sich selbst, Vorkommen des ausgewählten Worts sind hervorgehoben
 • Einrückung, Zeilen- und Blockkommentare, Code-Faltung
 • Mehrere Einfügemarken und Blockauswahl, Lesezeichen, geteilte Ansicht
+• Log-Dateien öffnen am Ende und laufen mit, Fehler und Warnungen sind farbig
 
 Suchen und ersetzen
-• Suchleiste im Fenster statt eines eigenen Fensters, mit Trefferzahl und allen Treffern hervorgehoben
+• Suchleiste im Fenster, mit Trefferzahl und allen Treffern hervorgehoben
 • Groß-/Kleinschreibung, ganze Wörter, reguläre Ausdrücke mit Vorschau beim Ersetzen, Suche in der Auswahl
 • Suchen und Ersetzen in allen offenen Dokumenten, Gehe zu Zeile und Spalte
 
@@ -63,23 +69,23 @@ Vergleichen
 
 Inspektor
 • Eine Seitenleiste mit allem über Datei und Text, von der Kodierung bis zur Lesedauer, und der Gliederung zum Filtern und Springen
-• Zeigt das Zeichen an der Einfügemarke mit Unicode-Namen, so fallen geschützte Leerzeichen und ähnliche Buchstaben auf
+• Zeigt das Zeichen an der Einfügemarke mit Unicode-Namen, auch geschützte Leerzeichen
 
 Eigene Skripte
 • Eigene Befehle als Skripte in jeder Sprache, die auf dem Mac läuft; sie bekommen die Auswahl oder das Dokument und geben Text zurück
 
 Nichts geht verloren
 • Eine eigene Sitzung stellt Fenster, Tabs und ungesicherte Texte wieder her, auch nach einem Absturz
-• Beim Beenden keine Nachfragen; ungesicherte Texte bleiben erhalten
+• Beim Beenden keine Nachfragen
 • Eine Datei aus dem Finder öffnet genau diese Datei, nicht die alte Sitzung
 • Merkt sich für jede Datei Position, Auswahl und Darstellung
 
 Für jede Datei
 • Erkennt Zeichenkodierung und Zeilenenden und behält sie beim Sichern bei
-• Ändert ein anderes Programm die Datei, lädt Bleistift sie neu oder fragt nach, wenn du selbst etwas geändert hast
-• Auch große Dateien mit vielen Megabyte öffnen in einem Augenblick
+• Ändert ein anderes Programm die Datei, lädt Bleistift sie neu oder fragt nach
+• Auch Dateien mit vielen Megabyte öffnen in einem Augenblick
 • Drucken mit Zeilennummern, Syntaxfarben, Kopf- und Fußzeile
-• Tabs oder Fenster, schneller Wechsel zwischen allen offenen Dokumenten, Dateien einfach aufs Fenster ziehen
+• Tabs oder Fenster, schneller Wechsel zwischen offenen Dokumenten
 
 Ehrlich und offen
 • Kostenlos und quelloffen unter der Apache-Lizenz 2.0
@@ -89,11 +95,27 @@ Ehrlich und offen
 
 ## Schlüsselwörter (100, mit Komma, ohne Leerzeichen)
 
-Markdown,HTML,JSON,YAML,Vergleich,Diff,Syntax,Suchen,Ersetzen,Notizen,Skripte,Schreiben,werbefrei
+Markdown,HTML,JSON,YAML,Vergleich,Diff,Syntax,Suchen,Ersetzen,Notizen,Skripte,Schreiben,LaTeX,Log
 
 ## Neue Funktionen (4000)
 
-Erste Version.
+Neu in Version 1.0.1
+
+• Markdown in drei Ansichten: nur Text, Text und Vorschau oder nur die Vorschau im ganzen Fenster. Umschalten in der Statusleiste oder mit ⌃⌥⌘P, ⌥⌘P und ⌃⌘P; Suche und Gliederung funktionieren auch in der Vorschau. In welcher Ansicht Markdown-Dateien öffnen, legst du in den Einstellungen fest
+• Log-Dateien öffnen am Ende und laufen mit, wenn neue Zeilen dazukommen. Fehler, Warnungen und Stacktraces sind farbig, und mit ⇧⌘O springst du von Fehler zu Fehler
+• LaTeX: Syntaxhervorhebung und Gliederung, dazu mit SyncTeX der Sprung vom Text zur Stelle im PDF (⌃⌘J) und zurück, mit Leser oder Skim
+• Syntaxhervorhebung und Gliederung für C, C++ und Java
+• Befehl „bleistift“ für das Terminal: öffnet Dateien, auf Wunsch in einer bestimmten Zeile, oder die Ausgabe eines anderen Befehls
+
+Verbessert
+
+• Zeilen verbinden (⇧⌘J) lässt sich ohne Auswahl wiederholen und hängt jedes Mal die nächste Zeile an
+• ⌘+ und ⌘- vergrößern und verkleinern auch die Markdown-Vorschau
+• Unter macOS 15 erklären die Einstellungen, wie du Bleistift im Finder zur Standard-App machst
+
+Behoben
+
+• War Bleistift als Standard-App für HTML festgelegt, öffneten sich auch Links aus Mail und anderen Apps in Bleistift. HTML steht deshalb nicht mehr zur Auswahl
 
 ## Englische Texte
 
@@ -106,6 +128,10 @@ Für die Sprachen „Englisch (USA)“ und „Englisch (UK)“ in App Store Conn
 **Werbetext (170):**
 
 A text editor for text, markup, and code: formatted Markdown with a preview, a find bar, text commands, an outline, and a session that forgets nothing. Free, no ads.
+
+Für Version 1.0.1:
+
+New in 1.0.1: Markdown as a full-width preview, log files that follow along, LaTeX with a jump to the PDF, and C, C++, and Java. Free, no ads.
 
 **Beschreibung (4000):**
 
@@ -120,16 +146,18 @@ Text
 Markup
 • Markdown formatted right in the text: headings, bold, italic, code, links, and quotes, with the marks still visible
 • Lists, tasks, and quotes continue on a new line; bold, italic, code, and links have keyboard shortcuts
-• A preview beside the text that follows as you type, and printing typeset as in the preview
+• A preview beside the text that follows as you type, or on its own in the whole window; printing typeset as in the preview
 • Align Markdown tables with one command, and format or minify JSON
 • HTML, XML, YAML, JSON, and CSS with syntax highlighting, most of them with an outline too
+• LaTeX with syntax highlighting and an outline; with SyncTeX, jump from the text to the place in the PDF and back
 
 Code
-• Syntax highlighting for Swift, PHP, JavaScript, Python, Shell, SQL, Lua, and more; your own languages as small YAML files
+• Syntax highlighting for Swift, C, C++, Java, PHP, JavaScript, Python, Shell, SQL, Lua, and more; your own languages as small YAML files
 • Outline: jump to any heading, class, or function with ⇧⌘O
 • Brackets and quotation marks close themselves, and occurrences of the selected word are highlighted
 • Indentation, line and block comments, and code folding
 • Multiple insertion points and block selection, bookmarks, and split view
+• Log files open at the end and follow along, with errors and warnings in color
 
 Find and replace
 • A find bar in the window instead of a window of its own, with the match count and all matches highlighted
@@ -169,9 +197,27 @@ Honest and open
 
 **Schlüsselwörter (100):**
 
-markdown,html,json,yaml,compare,diff,syntax,find,replace,notes,scripts,plain text,writing,ad-free
+markdown,html,json,yaml,compare,diff,syntax,find,replace,notes,scripts,plain text,writing,latex,log
 
-**Neue Funktionen:** First release.
+**Neue Funktionen (4000):**
+
+New in version 1.0.1
+
+• Markdown in three views: text only, text and preview, or only the preview in the whole window. Switch in the status bar or with ⌃⌥⌘P, ⌥⌘P, and ⌃⌘P; find and the outline work in the preview too. The settings decide which view Markdown files open in
+• Log files open at the end and follow along as new lines arrive. Errors, warnings, and stack traces are in color, and ⇧⌘O takes you from error to error
+• LaTeX: syntax highlighting and an outline, and with SyncTeX the jump from the text to the place in the PDF (⌃⌘J) and back, with Leser or Skim
+• Syntax highlighting and an outline for C, C++, and Java
+• The “bleistift” command for the Terminal: opens files, at a certain line if you like, or the output of another command
+
+Improved
+
+• Join Lines (⇧⌘J) can be repeated without a selection and adds the next line each time
+• ⌘+ and ⌘- also make the Markdown preview larger and smaller
+• On macOS 15, the settings explain how to make Bleistift the default app in the Finder
+
+Fixed
+
+• With Bleistift as the default app for HTML, links from Mail and other apps opened in Bleistift too. HTML is therefore no longer offered
 
 ## In-App-Käufe
 
@@ -207,9 +253,13 @@ Berechtigungen:
 - `com.apple.security.files.bookmarks.app-scope`, damit die Sitzung beim nächsten Start die zuletzt offenen Dateien wieder öffnen kann, nur Dateien, die der Nutzer selbst geöffnet hat.
 - `com.apple.security.print` für „Ablage → Drucken …“; ohne sie verweigert macOS in der Sandbox den Druckdialog.
 
-Eigene Skripte: Das Menü „Skripte“ zeigt ausführbare Dateien aus dem Ordner, den macOS für die Skripte der App vorsieht (`~/Library/Application Scripts/com.stefanradermacher.bleistift`), und führt sie über `NSUserUnixTask` aus, nur auf Befehl des Nutzers. Die App selbst bringt keine Skripte mit; „Beispielskripte installieren …“ schreibt drei kleine Shell-Beispiele erst dann in den Ordner, wenn der Nutzer ihn in einem Öffnen-Dialog bestätigt.
+Eigene Skripte: Das Menü „Skripte“ zeigt ausführbare Dateien aus dem Ordner, den macOS für die Skripte der App vorsieht (`~/Library/Application Scripts/com.stefanradermacher.bleistift`), und führt sie über `NSUserUnixTask` aus, nur auf Befehl des Nutzers. Die App selbst bringt für dieses Menü keine Skripte mit; „Beispielskripte installieren …“ schreibt drei kleine Shell-Beispiele erst dann in den Ordner, wenn der Nutzer ihn in einem Öffnen-Dialog bestätigt.
 
 Bleistift fragt an seltenen Stellen, ob die App zur Standard-App für Text und Code werden soll. Die Frage erscheint als schmale Leiste unter der Titelleiste, erst nachdem die App an drei verschiedenen Tagen benutzt wurde, höchstens zweimal insgesamt, und die eigentliche Umstellung bestätigt macOS selbst. In den Einstellungen lässt sich das jederzeit zurücksetzen.
+
+Neu in 1.0.1:
+- Der Befehl `bleistift` für das Terminal ist ein kleines Shell-Skript im App-Bundle (`Contents/Resources/bleistift`), das Dateien über `open` an Bleistift übergibt. Die App installiert nichts: „Bleistift → Befehlszeilen-Werkzeug installieren …“ erklärt den Befehl und öffnet erst nach einem Klick auf „Herunterladen“ im Browser den Link zu einem signierten, notarisierten Paket. Es enthält keine Programme, sondern legt nur einen Verweis auf das Skript in `/usr/local/bin` an. Der Befehl ist freiwillig; alle Funktionen der App sind ohne ihn verfügbar.
+- „Bearbeiten → Im PDF zeigen“ (⌃⌘J) ist in TeX-Dokumenten aktiv. Dafür liest Bleistift die SyncTeX-Datei neben dem PDF und bittet beim ersten Mal in einem Öffnen-Dialog um Lesezugriff auf den Projektordner; ein Bookmark (`files.bookmarks.app-scope`) merkt sich ihn.
 
 Zum Testen eignet sich jede beliebige Textdatei; das Handbuch öffnet „Hilfe → Bleistift-Handbuch“.
 
@@ -225,9 +275,13 @@ Entitlements:
 - `com.apple.security.files.bookmarks.app-scope` so that the session can reopen the files that were last open on the next launch, only files the user opened.
 - `com.apple.security.print` for “File → Print…”; without it, macOS refuses the print panel in the sandbox.
 
-Scripts of your own: the Scripts menu lists executable files from the folder macOS provides for the app's scripts (`~/Library/Application Scripts/com.stefanradermacher.bleistift`) and runs them through `NSUserUnixTask`, only when the user chooses one. The app itself ships no scripts; “Install Example Scripts…” writes three small shell examples into the folder only after the user confirms it in an open panel.
+Scripts of your own: the Scripts menu lists executable files from the folder macOS provides for the app's scripts (`~/Library/Application Scripts/com.stefanradermacher.bleistift`) and runs them through `NSUserUnixTask`, only when the user chooses one. The app itself ships no scripts for this menu; “Install Example Scripts…” writes three small shell examples into the folder only after the user confirms it in an open panel.
 
 On rare occasions, Bleistift asks whether it should become the default app for text and code. The question appears as a slim bar below the title bar, only after the app has been used on three different days, at most twice in total, and macOS itself confirms the actual change. It can be reset in the settings at any time.
+
+New in 1.0.1:
+- The `bleistift` command for the Terminal is a small shell script inside the app bundle (`Contents/Resources/bleistift`) that passes files to Bleistift through `open`. The app installs nothing itself: “Bleistift → Install Command Line Tool…” explains the command and, only after a click on “Download”, opens the link to a signed and notarized package in the browser. The package contains no programs; it only creates a link to the script in `/usr/local/bin`. The command is optional, and every feature of the app is available without it.
+- “Edit → Show in PDF” (⌃⌘J) is active in TeX documents. For it, Bleistift reads the SyncTeX file next to the PDF and asks once, in an open panel, for read access to the project folder; a bookmark (`files.bookmarks.app-scope`) remembers it.
 
 Any text file is suitable for testing; “Help → Bleistift Manual” opens the manual.
 
@@ -283,8 +337,12 @@ Die Reihenfolge ist wichtig, weil der erste Verbrauchsartikel nur zusammen mit e
 
 ## Nach der Freigabe
 
-- [ ] `README.md` und `README.de.md`: „Coming soon to the Mac App Store“ bzw. „Bald im Mac App Store“ durch den Link zum Store ersetzen (wie bei Leser) und die Zukunftsform auflösen („will be free“, „There will be no ads“, „will be distributed“ bzw. „wird kostenlos sein“, „wird es … geben“).
-- [ ] GitHub-Profil-README (Repository `stefanradermacher/stefanradermacher`): Status in der Tabelle von „Coming soon“ auf „Available“ ändern.
-- [ ] Webseite: In `projects/assets/js/app.js` des Homepage-Repos die Version in `VERSIONS` eintragen (Eintrag `bleistift`), auf der Kachel „in Arbeit“ durch den Store-Status ersetzen und auf der Produktseite den Knopf „App Store: demnächst“ durch den Link zum Store.
-- [ ] Webseite: Hilfe-Abschnitt „Quellcode“ mit dem Link zum Repo.
-- [ ] Die geänderten Dateien hochladen.
+Für 1.0 am 29.12.2026 erledigt (READMEs, GitHub-Profil, Webseite, Tag `v1.0-build93`). Für 1.0.1 und spätere Versionen:
+
+- [ ] Webseite: Version in `VERSIONS` in `projects/assets/js/app.js` ändern (Eintrag `bleistift`) und den Cache-Breaker erhöhen.
+- [ ] Webseite: Produktseite, Hilfe und Tastaturkürzel um die neuen Funktionen ergänzen; für 1.0.1 Markdown-Ansichten, Log-Dateien, LaTeX, neue Sprachen und der Befehl `bleistift`.
+- [ ] Webseite: Datenschutz mit neuem Stand; für 1.0.1 die für LaTeX freigegebenen Ordner, die gemerkte Ansicht je Datei und der Link zum Paket auf GitHub.
+- [ ] Veröffentlichten Stand taggen (`v‹Version›-build‹Nummer›`).
+- [ ] GitHub: Kommentar „Available in …“ in den Issues der Version, Meilenstein schließen.
+
+Der Link zum Store (`https://apps.apple.com/app/id6839185597`) bleibt bei Updates gleich.
