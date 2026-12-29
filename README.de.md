@@ -7,7 +7,7 @@
 <p align="center">Ein kostenloser, quelloffener Texteditor für macOS. Für Text, Markup und Code.</p>
 
 <p align="center">
-  <strong>Bald im Mac App Store</strong>
+  <a href="https://apps.apple.com/app/id6839185597"><strong>Im Mac App Store laden</strong></a>
 </p>
 
 <p align="center">
@@ -44,7 +44,7 @@ Bleistift ist ein nativer Editor für Klartext, den man oft umformt, für Notize
 - macOS 15 oder neuer
 - Deutsch und Englisch
 
-Bleistift wird kostenlos sein, mit allen Funktionen. Keine Werbung, keine Abonnements. Die optionalen In-App-Käufe sind freiwillige Trinkgelder und schalten nichts frei.
+Bleistift ist kostenlos, mit allen Funktionen. Keine Werbung, keine Abonnements. Die optionalen In-App-Käufe sind freiwillige Trinkgelder und schalten nichts frei.
 
 ## Datenschutz
 
@@ -66,7 +66,7 @@ Nötig ist Xcode 27 oder neuer. `Bleistift.xcodeproj` öffnen und ⌘R drücken,
 
 Die App liegt dann unter `build/Bleistift.app`. Ohne `--no-install` installiert das Skript sie außerdem nach `/Applications`. Ein Entwicklerkonto ist nicht nötig. Alles Weitere steht in der [Entwicklerdokumentation](docs/development.md).
 
-Die offizielle fertige App wird es nur im Mac App Store geben.
+Die offizielle fertige App gibt es nur im Mac App Store.
 
 ## Lizenz und Kennzeichen
 

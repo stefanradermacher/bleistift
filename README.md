@@ -7,7 +7,7 @@
 <p align="center">A free, open-source text editor for Mac. For text, markup, and code.</p>
 
 <p align="center">
-  <strong>Coming soon to the Mac App Store</strong>
+  <a href="https://apps.apple.com/app/id6839185597"><strong>Download on the Mac App Store</strong></a>
 </p>
 
 <p align="center">
@@ -46,7 +46,7 @@ Bleistift is a native editor for plain text that you often reshape, for notes an
 - macOS 15 or later
 - English and German
 
-Bleistift will be free, with all features included. There will be no ads and no subscriptions. The optional in-app purchases are voluntary tips that unlock nothing.
+Bleistift is free, with all features included. There are no ads and no subscriptions. The optional in-app purchases are voluntary tips that unlock nothing.
 
 ## Privacy
 
@@ -68,7 +68,7 @@ You need Xcode 27 or later. Open `Bleistift.xcodeproj` and press ⌘R, or build 
 
 The app is written to `build/Bleistift.app`. Without `--no-install`, the script also installs it in `/Applications`. No developer account is needed. Details are in the [development documentation](docs/development.md) (in German).
 
-The official prebuilt app will be distributed only through the Mac App Store.
+The official prebuilt app is distributed only through the Mac App Store.
 
 ## License and Trademarks
 
